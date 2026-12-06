@@ -77,17 +77,17 @@ export const locations: Location[] = [
     image: photo("1562979314-bee7453e911c"),
     intro: "Sea-facing towers, the Sea Link at your doorstep, and the city's most sought-after new addresses.",
     body: [
-      "Worli has become the address of choice for Mumbai's new luxury. Its seafront skyline now holds many of the city's most anticipated residential towers, with uninterrupted views of the Arabian Sea and the Bandra–Worli Sea Link.",
+      "Worli has become the address of choice for Mumbai's new luxury. Its seafront skyline now holds many of the city's most anticipated residential towers, with uninterrupted views of the Arabian Sea and the Bandra Worli Sea Link.",
       "Connectivity is a large part of the appeal: the Coastal Road, Sea Link and proximity to Lower Parel and BKC make Worli unusually well placed for those who work across the city.",
     ],
-    landmarks: ["Bandra–Worli Sea Link", "Worli Sea Face", "Coastal Road", "Four Seasons", "Nehru Planetarium"],
+    landmarks: ["Bandra Worli Sea Link", "Worli Sea Face", "Coastal Road", "Four Seasons", "Nehru Planetarium"],
   },
   {
     slug: "malabar-hill",
     name: "Malabar Hill",
     region: "South Bombay",
     image: photo("1567157577867-05ccb1388e66"),
-    intro: "Mumbai's most established residential hill — quiet, green, and rarely available.",
+    intro: "Mumbai's most established residential hill. Quiet, green and rarely available.",
     body: [
       "Malabar Hill has long been the most prestigious residential neighbourhood in the city. Tree-lined lanes, low density and views over the Queen's Necklace give it a character few other addresses can match.",
       "New supply is scarce, which is precisely why primary launches here are so closely watched.",
@@ -164,7 +164,7 @@ export const projects: Project[] = [
     address: "Worli, Mumbai",
     status: "Ready to Move",
     configurations: "4 BHK Residences",
-    carpet: "3,000 – 4,000 sq. ft.",
+    carpet: "3,000 to 4,000 sq. ft.",
     possession: "Ready",
     price: "On request",
     rera: "P519000XXXXX",
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     address: "Worli, Mumbai",
     status: "Under Construction",
     configurations: "3 & 4 BHK Residences",
-    carpet: "1,800 – 3,600 sq. ft.",
+    carpet: "1,800 to 3,600 sq. ft.",
     possession: "2028 (est.)",
     price: "On request",
     rera: "P519000XXXXX",
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     address: "Sion, Mumbai",
     status: "Under Construction",
     configurations: "3 & 4 BHK Residences",
-    carpet: "1,600 – 2,800 sq. ft.",
+    carpet: "1,600 to 2,800 sq. ft.",
     possession: "2027 (est.)",
     price: "On request",
     rera: "P519000XXXXX",
@@ -236,7 +236,7 @@ export const projects: Project[] = [
     address: "Walkeshwar, Malabar Hill",
     status: "Under Construction",
     configurations: "4 & 5 BHK Residences",
-    carpet: "3,500 – 6,000 sq. ft.",
+    carpet: "3,500 to 6,000 sq. ft.",
     possession: "2027 (est.)",
     price: "On request",
     rera: "P519000XXXXX",
@@ -260,7 +260,7 @@ export const projects: Project[] = [
     address: "Worli, Mumbai",
     status: "Ready to Move",
     configurations: "4 & 5 BHK Residences",
-    carpet: "5,000 – 7,000 sq. ft.",
+    carpet: "5,000 to 7,000 sq. ft.",
     possession: "Ready",
     price: "On request",
     rera: "P519000XXXXX",
@@ -284,7 +284,7 @@ export const projects: Project[] = [
     address: "Mahalaxmi, Mumbai",
     status: "Ready to Move",
     configurations: "3, 4 & 5 BHK Residences",
-    carpet: "2,000 – 4,500 sq. ft.",
+    carpet: "2,000 to 4,500 sq. ft.",
     possession: "Ready",
     price: "On request",
     rera: "P519000XXXXX",
@@ -308,7 +308,7 @@ export const projects: Project[] = [
     address: "Mahalaxmi, Mumbai",
     status: "Under Construction",
     configurations: "2, 3 & 4 BHK Residences",
-    carpet: "1,000 – 2,800 sq. ft.",
+    carpet: "1,000 to 2,800 sq. ft.",
     possession: "2028 (est.)",
     price: "On request",
     rera: "P519000XXXXX",
@@ -331,7 +331,7 @@ export const projects: Project[] = [
     address: "Prabhadevi, Mumbai",
     status: "Under Construction",
     configurations: "3 & 4 BHK Residences",
-    carpet: "1,500 – 3,200 sq. ft.",
+    carpet: "1,500 to 3,200 sq. ft.",
     possession: "2026 (est.)",
     price: "On request",
     rera: "P519000XXXXX",
@@ -354,7 +354,7 @@ export const projects: Project[] = [
     address: "Worli, Mumbai",
     status: "Under Construction",
     configurations: "3 & 4 BHK Residences",
-    carpet: "1,800 – 3,800 sq. ft.",
+    carpet: "1,800 to 3,800 sq. ft.",
     possession: "2029 (est.)",
     price: "On request",
     rera: "P519000XXXXX",
@@ -369,6 +369,30 @@ export const projects: Project[] = [
     image: photo("1477959858617-67f85cf4f1df"),
     gallery: [photo("1600121848594-d8644e57abab"), photo("1560448204-e02f11c3d0e2"), photo("1600607687939-ce8a6c25118c")],
   },
+];
+
+/* ------------------------------ Resale & rental listings ------------------------------ */
+/* PLACEHOLDER listings: replace with live inventory. */
+
+export type Listing = {
+  slug: string;
+  title: string;
+  area: string;
+  city: "Mumbai" | "Navi Mumbai";
+  type: "Resale" | "Rent";
+  configuration: string;
+  size: string;
+  price: string;
+  image: string;
+};
+
+export const listings: Listing[] = [
+  { slug: "worli-sea-view-4bhk", title: "Sea-view residence", area: "Worli", city: "Mumbai", type: "Resale", configuration: "4 BHK", size: "2,850 sq. ft.", price: "₹ 14.5 Cr", image: photo("1600121848594-d8644e57abab") },
+  { slug: "bandra-west-3bhk", title: "Pali Hill apartment", area: "Bandra West", city: "Mumbai", type: "Rent", configuration: "3 BHK", size: "1,900 sq. ft.", price: "₹ 4.2 L / month", image: photo("1560448204-e02f11c3d0e2") },
+  { slug: "lower-parel-3bhk", title: "High-floor city home", area: "Lower Parel", city: "Mumbai", type: "Resale", configuration: "3 BHK", size: "1,650 sq. ft.", price: "₹ 7.8 Cr", image: photo("1617806118233-18e1de247200") },
+  { slug: "juhu-4bhk", title: "Furnished family home", area: "Juhu", city: "Mumbai", type: "Rent", configuration: "4 BHK", size: "2,400 sq. ft.", price: "₹ 6.5 L / month", image: photo("1631679706909-1844bbd07221") },
+  { slug: "powai-2bhk", title: "Lakeside apartment", area: "Powai", city: "Mumbai", type: "Resale", configuration: "2 BHK", size: "1,050 sq. ft.", price: "₹ 2.6 Cr", image: photo("1618221195710-dd6b41faaea6") },
+  { slug: "vashi-3bhk", title: "Bay-view residence", area: "Vashi", city: "Navi Mumbai", type: "Rent", configuration: "3 BHK", size: "1,500 sq. ft.", price: "₹ 1.1 L / month", image: photo("1600585152220-90363fe7e115") },
 ];
 
 /* ------------------------------------ Helpers ------------------------------------ */
@@ -386,7 +410,7 @@ export const faqs = [
   },
   {
     q: "Which areas do you specialise in?",
-    a: "Our focus is South Bombay — Worli, Malabar Hill, Mahalaxmi, Prabhadevi, Lower Parel, Cuffe Parade and neighbouring areas. We also handle resale and rental mandates across Mumbai and Navi Mumbai.",
+    a: "Our focus is South Bombay: Worli, Malabar Hill, Mahalaxmi, Prabhadevi, Lower Parel, Cuffe Parade and neighbouring areas. We also handle resale and rental mandates across Mumbai and Navi Mumbai.",
   },
   {
     q: "Can you arrange private site visits?",

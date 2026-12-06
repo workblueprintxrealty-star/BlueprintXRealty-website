@@ -9,6 +9,11 @@ export const site = {
   shortName: "Blueprint X",
   // PLACEHOLDER: set the real production domain (or NEXT_PUBLIC_SITE_URL).
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.blueprintxrealty.com",
+  /**
+   * Search engines are blocked until this is "true" in the hosting env vars,
+   * so placeholder content is never indexed. Flip it on at launch.
+   */
+  allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   tagline: "Primary residences in South Bombay",
   description:
     "Blueprint X Realty is a South Bombay real estate advisory specialising in primary residences from India's leading developers, with resale and rental mandates across Mumbai and Navi Mumbai.",
@@ -28,7 +33,7 @@ export const site = {
       postalCode: "400018",
       country: "IN",
     },
-    hours: "Mon – Sat, 10:00 – 19:00",
+    hours: "Mon to Sat, 10am to 7pm",
   },
 
   social: {
@@ -50,6 +55,7 @@ export const site = {
     { href: "/developers", label: "Developers" },
     { href: "/locations", label: "Locations" },
     { href: "/resale-rentals", label: "Resale & Rentals" },
+    { href: "/sell", label: "Sell" },
     { href: "/about", label: "About" },
   ],
 } as const;
@@ -57,6 +63,6 @@ export const site = {
 export const whatsappLink = (text = "Hello, I would like to know more about your projects.") =>
   `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
-/** Unsplash helper — swap for real project photography later. */
+/** Unsplash helper: swap for real project photography later. */
 export const photo = (id: string) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80`;

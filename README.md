@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blueprint X Realty: website
 
-## Getting Started
+Front end for Blueprint X Realty, a South Bombay real estate advisory (primary residences, plus resale and rentals across Mumbai and Navi Mumbai).
 
-First, run the development server:
+Built with Next.js (App Router), plain CSS and no UI library.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The opening animation plays once per browser tab. Add `?intro` to the URL to replay it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Phone, WhatsApp, email, address, stats, menu | `lib/site.ts` |
+| Projects, developers, neighbourhoods, resale/rental listings, FAQs | `lib/data.ts` |
+| Colours, fonts, layout | `app/globals.css` |
+| Logo files | `public/brand/` |
+| Developer logos (optional) | `public/developers/<developer-slug>.svg` or `.png`, picked up automatically |
 
-## Learn More
+Everything marked `PLACEHOLDER` (stats, prices, RERA numbers, testimonial, address, stock photos) must be replaced before launch.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public URL, used for canonical links, sitemap and structured data, e.g. `https://www.blueprintxrealty.com` |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` only at launch. Until then the site tells search engines not to index it. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Not built yet
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Enquiry forms validate and show a confirmation, but do not send anywhere yet (`components/EnquiryForm.tsx`, `submitLead`).
+- Resale and rental listings open WhatsApp; they have no detail pages yet.
