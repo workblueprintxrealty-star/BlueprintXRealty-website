@@ -1,0 +1,403 @@
+import { photo } from "./site";
+
+/**
+ * Content data. In the full build this moves to a CMS / database; the shapes
+ * below are what the pages expect.
+ *
+ * NOTE: project specifications (configurations, sizes, possession, RERA,
+ * pricing) and all images are PLACEHOLDERS and must be verified with the
+ * developer before going live.
+ */
+
+export type Status = "New Launch" | "Under Construction" | "Ready to Move";
+
+export type Project = {
+  slug: string;
+  name: string;
+  developer: string; // developer slug
+  location: string; // location slug
+  address: string;
+  status: Status;
+  configurations: string;
+  carpet: string;
+  possession: string;
+  price: string;
+  rera: string;
+  tagline: string;
+  summary: string;
+  description: string[];
+  highlights: string[];
+  amenities: string[];
+  image: string;
+  gallery: string[];
+  featured?: boolean;
+};
+
+export type Developer = {
+  slug: string;
+  name: string;
+  short: string;
+  blurb: string;
+};
+
+export type Location = {
+  slug: string;
+  name: string;
+  region: string;
+  image: string;
+  intro: string;
+  body: string[];
+  landmarks: string[];
+};
+
+/* ---------------------------------- Developers ---------------------------------- */
+
+export const developers: Developer[] = [
+  { slug: "lodha", name: "Lodha Group", short: "Lodha", blurb: "One of Mumbai's most prolific luxury developers, with landmark addresses across Worli and Malabar Hill." },
+  { slug: "godrej-properties", name: "Godrej Properties", short: "Godrej", blurb: "The real estate arm of one of India's oldest business houses, known for design-led residential towers." },
+  { slug: "oberoi-realty", name: "Oberoi Realty", short: "Oberoi", blurb: "A Mumbai developer recognised for meticulous construction and hospitality-grade residences." },
+  { slug: "k-raheja-corp", name: "K Raheja Corp", short: "Raheja", blurb: "A long-established Mumbai name behind residential, commercial and hospitality landmarks." },
+  { slug: "piramal-realty", name: "Piramal Realty", short: "Piramal", blurb: "Large-format, amenity-rich residences with a strong focus on open space and craftsmanship." },
+  { slug: "rustomjee", name: "Rustomjee", short: "Rustomjee", blurb: "A developer with deep roots in Mumbai, delivering residences across the island city and suburbs." },
+  { slug: "birla-estates", name: "Birla Estates", short: "Birla Estates", blurb: "The real estate venture of the Aditya Birla Group, with flagship towers in central Mumbai." },
+  { slug: "ashwin-sheth-group", name: "Ashwin Sheth Group", short: "Sheth", blurb: "A Mumbai developer known for premium residential towers with generous layouts." },
+  { slug: "kalpataru", name: "Kalpataru", short: "Kalpataru", blurb: "A Mumbai developer with a long record of premium residential projects across the city." },
+  { slug: "hiranandani", name: "Hiranandani", short: "Hiranandani", blurb: "Developers of planned townships and residential towers across Mumbai and Navi Mumbai." },
+  { slug: "tata-housing", name: "Tata Housing", short: "Tata Housing", blurb: "The residential development arm of the Tata Group." },
+  { slug: "runwal", name: "Runwal Group", short: "Runwal", blurb: "A Mumbai developer with residential projects spanning the island city and suburbs." },
+];
+
+/* ---------------------------------- Locations ---------------------------------- */
+
+export const locations: Location[] = [
+  {
+    slug: "worli",
+    name: "Worli",
+    region: "South Bombay",
+    image: photo("1562979314-bee7453e911c"),
+    intro: "Sea-facing towers, the Sea Link at your doorstep, and the city's most sought-after new addresses.",
+    body: [
+      "Worli has become the address of choice for Mumbai's new luxury. Its seafront skyline now holds many of the city's most anticipated residential towers, with uninterrupted views of the Arabian Sea and the Bandra–Worli Sea Link.",
+      "Connectivity is a large part of the appeal: the Coastal Road, Sea Link and proximity to Lower Parel and BKC make Worli unusually well placed for those who work across the city.",
+    ],
+    landmarks: ["Bandra–Worli Sea Link", "Worli Sea Face", "Coastal Road", "Four Seasons", "Nehru Planetarium"],
+  },
+  {
+    slug: "malabar-hill",
+    name: "Malabar Hill",
+    region: "South Bombay",
+    image: photo("1567157577867-05ccb1388e66"),
+    intro: "Mumbai's most established residential hill — quiet, green, and rarely available.",
+    body: [
+      "Malabar Hill has long been the most prestigious residential neighbourhood in the city. Tree-lined lanes, low density and views over the Queen's Necklace give it a character few other addresses can match.",
+      "New supply is scarce, which is precisely why primary launches here are so closely watched.",
+    ],
+    landmarks: ["Hanging Gardens", "Kamala Nehru Park", "Walkeshwar", "Banganga Tank", "Marine Drive"],
+  },
+  {
+    slug: "mahalaxmi",
+    name: "Mahalaxmi",
+    region: "South Bombay",
+    image: photo("1566552881560-0be862a7c445"),
+    intro: "Racecourse views and central access, between the old city and the new business districts.",
+    body: [
+      "Mahalaxmi sits at the centre of the island city. Residences here look out over the Mahalaxmi Racecourse and the sea, while remaining minutes from Worli, Lower Parel and Tardeo.",
+      "A wave of large-format redevelopment has brought some of the city's most generous floor plans to the neighbourhood.",
+    ],
+    landmarks: ["Mahalaxmi Racecourse", "Haji Ali", "Willingdon Club", "Mahalaxmi Temple"],
+  },
+  {
+    slug: "prabhadevi",
+    name: "Prabhadevi",
+    region: "South Bombay",
+    image: photo("1595658658481-d53d3f999875"),
+    intro: "A coastal neighbourhood between Worli and Dadar with a growing collection of sea-view towers.",
+    body: [
+      "Prabhadevi combines a settled, residential feel with direct access to the sea face and the business districts of Worli and Lower Parel.",
+      "It offers some of the best value for sea-facing primary residences in the south of the city.",
+    ],
+    landmarks: ["Siddhivinayak Temple", "Ravindra Natya Mandir", "Dadar Chowpatty", "Worli Sea Face"],
+  },
+  {
+    slug: "lower-parel",
+    name: "Lower Parel",
+    region: "South Bombay",
+    image: photo("1477959858617-67f85cf4f1df"),
+    intro: "Former mill lands turned into the city's most vibrant mixed-use district.",
+    body: [
+      "Lower Parel's transformation from mill district to business and lifestyle hub has made it one of the most dynamic residential markets in Mumbai.",
+      "Residents live minutes from offices, dining and retail, with high-rise towers offering views over the sea and the racecourse.",
+    ],
+    landmarks: ["Phoenix Palladium", "Kamala Mills", "High Street Phoenix", "One Indiabulls Centre"],
+  },
+  {
+    slug: "sion",
+    name: "Sion",
+    region: "Central Mumbai",
+    image: photo("1480714378408-67cf0d13bc1b"),
+    intro: "Well-connected central Mumbai, with premium towers close to the Eastern Freeway and BKC.",
+    body: [
+      "Sion's central location gives quick access to both South Bombay and the suburbs, with the Eastern Freeway and BKC close by.",
+      "Recent premium launches have brought larger homes and resort-style amenities to the neighbourhood.",
+    ],
+    landmarks: ["Eastern Freeway", "Sion Fort", "BKC", "King's Circle"],
+  },
+];
+
+/* ----------------------------------- Projects ----------------------------------- */
+
+const commonAmenities = [
+  "Concierge & valet",
+  "Temperature-controlled pool",
+  "Fully equipped gymnasium",
+  "Residents' lounge",
+  "Landscaped podium",
+  "Multi-tier security",
+];
+
+export const projects: Project[] = [
+  {
+    slug: "trump-tower-mumbai",
+    name: "Trump Tower Mumbai",
+    developer: "lodha",
+    location: "worli",
+    address: "Worli, Mumbai",
+    status: "Ready to Move",
+    configurations: "4 BHK Residences",
+    carpet: "3,000 – 4,000 sq. ft.",
+    possession: "Ready",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "A landmark residence on the Worli skyline.",
+    summary: "Branded residences with sweeping views of the Arabian Sea and the city.",
+    description: [
+      "Rising over Worli, Trump Tower Mumbai offers large residences finished to an international standard, with a design language defined by glass, light and height.",
+      "Every home is planned to capture the sea and the city, with spacious living areas, private elevator lobbies and a full suite of resident services.",
+    ],
+    highlights: ["Sea and city views", "Private elevator lobbies", "Branded residence services", "Central Worli address"],
+    amenities: commonAmenities,
+    image: photo("1496568816309-51d7c20e3b21"),
+    gallery: [photo("1503174971373-b1f69850bded"), photo("1616594039964-ae9021a400a0"), photo("1600607687920-4e2a09cf159d")],
+    featured: true,
+  },
+  {
+    slug: "godrej-trilogy",
+    name: "Godrej Trilogy",
+    developer: "godrej-properties",
+    location: "worli",
+    address: "Worli, Mumbai",
+    status: "Under Construction",
+    configurations: "3 & 4 BHK Residences",
+    carpet: "1,800 – 3,600 sq. ft.",
+    possession: "2028 (est.)",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "Three towers, one seafront address.",
+    summary: "A trio of towers in the heart of Worli with expansive sea-facing residences.",
+    description: [
+      "Godrej Trilogy brings three residential towers to one of Worli's best-connected plots. The homes are designed around light and openness, with wide decks facing the sea.",
+      "Residents share an extensive amenity level with landscaped gardens, wellness spaces and a clubhouse.",
+    ],
+    highlights: ["Three-tower development", "Sea-facing decks", "Clubhouse & wellness floor", "Minutes from the Sea Link"],
+    amenities: commonAmenities,
+    image: photo("1582407947304-fd86f028f716"),
+    gallery: [photo("1600210492486-724fe5c67fb0"), photo("1600607687939-ce8a6c25118c"), photo("1600585152220-90363fe7e115")],
+    featured: true,
+  },
+  {
+    slug: "beaumonte",
+    name: "Beaumonte",
+    developer: "ashwin-sheth-group",
+    location: "sion",
+    address: "Sion, Mumbai",
+    status: "Under Construction",
+    configurations: "3 & 4 BHK Residences",
+    carpet: "1,600 – 2,800 sq. ft.",
+    possession: "2027 (est.)",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "Generous homes with a resort at their foot.",
+    summary: "Premium towers in central Mumbai with large layouts and resort-style amenities.",
+    description: [
+      "Beaumonte pairs large, well-planned residences with an amenity offering usually found only in resort developments.",
+      "Its central location gives residents quick access to South Bombay, BKC and the Eastern Freeway.",
+    ],
+    highlights: ["Large layouts", "Resort-style amenities", "Central connectivity", "Landscaped open spaces"],
+    amenities: commonAmenities,
+    image: photo("1597047084897-51e81819a499"),
+    gallery: [photo("1600566753086-00f18fb6b3ea"), photo("1618221195710-dd6b41faaea6"), photo("1617806118233-18e1de247200")],
+    featured: true,
+  },
+  {
+    slug: "lodha-malabar",
+    name: "Lodha Malabar",
+    developer: "lodha",
+    location: "malabar-hill",
+    address: "Walkeshwar, Malabar Hill",
+    status: "Under Construction",
+    configurations: "4 & 5 BHK Residences",
+    carpet: "3,500 – 6,000 sq. ft.",
+    possession: "2027 (est.)",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "Malabar Hill, above the Queen's Necklace.",
+    summary: "Rare new residences on Mumbai's most prestigious hill, overlooking the sea.",
+    description: [
+      "Set on Walkeshwar Road, Lodha Malabar is one of very few new residential developments on Malabar Hill.",
+      "Residences are large and few in number, with views over the Arabian Sea and the curve of Marine Drive.",
+    ],
+    highlights: ["Malabar Hill address", "Views over Marine Drive", "Limited residences", "Large-format homes"],
+    amenities: commonAmenities,
+    image: photo("1503174971373-b1f69850bded"),
+    gallery: [photo("1600573472550-8090b5e0745e"), photo("1631679706909-1844bbd07221"), photo("1616594039964-ae9021a400a0")],
+    featured: true,
+  },
+  {
+    slug: "three-sixty-west",
+    name: "Three Sixty West",
+    developer: "oberoi-realty",
+    location: "worli",
+    address: "Worli, Mumbai",
+    status: "Ready to Move",
+    configurations: "4 & 5 BHK Residences",
+    carpet: "5,000 – 7,000 sq. ft.",
+    possession: "Ready",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "Among the tallest residences in the city.",
+    summary: "Ultra-luxury residences in one of Worli's defining twin towers.",
+    description: [
+      "Three Sixty West is a twin-tower development on Worli's Annie Besant Road, combining private residences with hospitality.",
+      "The residences are among the largest in the city, with panoramic views and hotel-grade services.",
+    ],
+    highlights: ["Panoramic views", "Hospitality services", "Very large layouts", "Iconic twin towers"],
+    amenities: commonAmenities,
+    image: photo("1486406146926-c627a92ad1ab"),
+    gallery: [photo("1600121848594-d8644e57abab"), photo("1600566752355-35792bedcfea"), photo("1600607687920-4e2a09cf159d")],
+    featured: true,
+  },
+  {
+    slug: "raheja-vivarea",
+    name: "Raheja Vivarea",
+    developer: "k-raheja-corp",
+    location: "mahalaxmi",
+    address: "Mahalaxmi, Mumbai",
+    status: "Ready to Move",
+    configurations: "3, 4 & 5 BHK Residences",
+    carpet: "2,000 – 4,500 sq. ft.",
+    possession: "Ready",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "Racecourse and sea, from every room.",
+    summary: "Established luxury towers overlooking the Mahalaxmi Racecourse and the sea.",
+    description: [
+      "Raheja Vivarea offers spacious residences with open views across the Mahalaxmi Racecourse and the Arabian Sea.",
+      "Set within landscaped grounds, it is one of the area's most established luxury addresses.",
+    ],
+    highlights: ["Racecourse views", "Landscaped grounds", "Established address", "Central location"],
+    amenities: commonAmenities,
+    image: photo("1600573472550-8090b5e0745e"),
+    gallery: [photo("1560448204-e02f11c3d0e2"), photo("1600607687939-ce8a6c25118c"), photo("1618221195710-dd6b41faaea6")],
+    featured: true,
+  },
+  {
+    slug: "piramal-mahalaxmi",
+    name: "Piramal Mahalaxmi",
+    developer: "piramal-realty",
+    location: "mahalaxmi",
+    address: "Mahalaxmi, Mumbai",
+    status: "Under Construction",
+    configurations: "2, 3 & 4 BHK Residences",
+    carpet: "1,000 – 2,800 sq. ft.",
+    possession: "2028 (est.)",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "Sea and racecourse views in central Mumbai.",
+    summary: "Tall residential towers with views across the racecourse and the sea.",
+    description: [
+      "Piramal Mahalaxmi brings tall residential towers to the centre of the island city, with views stretching over the racecourse to the sea.",
+      "The development places an emphasis on open space, with an elevated amenity deck and landscaped gardens.",
+    ],
+    highlights: ["Racecourse and sea views", "Elevated amenity deck", "Central location", "Range of configurations"],
+    amenities: commonAmenities,
+    image: photo("1449157291145-7efd050a4d0e"),
+    gallery: [photo("1600210492486-724fe5c67fb0"), photo("1617806118233-18e1de247200"), photo("1631679706909-1844bbd07221")],
+  },
+  {
+    slug: "rustomjee-crown",
+    name: "Rustomjee Crown",
+    developer: "rustomjee",
+    location: "prabhadevi",
+    address: "Prabhadevi, Mumbai",
+    status: "Under Construction",
+    configurations: "3 & 4 BHK Residences",
+    carpet: "1,500 – 3,200 sq. ft.",
+    possession: "2026 (est.)",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "Three towers on the Prabhadevi coast.",
+    summary: "Sea-view residences close to Worli and Dadar, with an extensive clubhouse.",
+    description: [
+      "Rustomjee Crown is a three-tower development in Prabhadevi, a short drive from Worli and Lower Parel.",
+      "Residences are oriented to the sea, with a large clubhouse and recreational spaces for residents.",
+    ],
+    highlights: ["Sea-facing towers", "Large clubhouse", "Close to Worli", "Three-tower development"],
+    amenities: commonAmenities,
+    image: photo("1448630360428-65456885c650"),
+    gallery: [photo("1600566753086-00f18fb6b3ea"), photo("1600585152220-90363fe7e115"), photo("1616594039964-ae9021a400a0")],
+  },
+  {
+    slug: "birla-niyaara",
+    name: "Birla Niyaara",
+    developer: "birla-estates",
+    location: "worli",
+    address: "Worli, Mumbai",
+    status: "Under Construction",
+    configurations: "3 & 4 BHK Residences",
+    carpet: "1,800 – 3,800 sq. ft.",
+    possession: "2029 (est.)",
+    price: "On request",
+    rera: "P519000XXXXX",
+    tagline: "A new flagship for central Worli.",
+    summary: "Sea- and racecourse-facing residences in the Aditya Birla Group's Worli flagship.",
+    description: [
+      "Birla Niyaara is a multi-tower development in central Worli, close to the sea and the racecourse.",
+      "Homes are designed for light and long views, supported by a wide range of amenities across several levels.",
+    ],
+    highlights: ["Central Worli", "Sea and racecourse views", "Multi-level amenities", "Flagship development"],
+    amenities: commonAmenities,
+    image: photo("1477959858617-67f85cf4f1df"),
+    gallery: [photo("1600121848594-d8644e57abab"), photo("1560448204-e02f11c3d0e2"), photo("1600607687939-ce8a6c25118c")],
+  },
+];
+
+/* ------------------------------------ Helpers ------------------------------------ */
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+export const getDeveloper = (slug: string) => developers.find((d) => d.slug === slug);
+export const getLocation = (slug: string) => locations.find((l) => l.slug === slug);
+export const projectsByDeveloper = (slug: string) => projects.filter((p) => p.developer === slug);
+export const projectsByLocation = (slug: string) => projects.filter((p) => p.location === slug);
+
+export const faqs = [
+  {
+    q: "Do you charge buyers for primary (new launch) purchases?",
+    a: "For most primary purchases our advisory is paid by the developer, so there is no additional brokerage for the buyer. We confirm the terms for each project before you commit.",
+  },
+  {
+    q: "Which areas do you specialise in?",
+    a: "Our focus is South Bombay — Worli, Malabar Hill, Mahalaxmi, Prabhadevi, Lower Parel, Cuffe Parade and neighbouring areas. We also handle resale and rental mandates across Mumbai and Navi Mumbai.",
+  },
+  {
+    q: "Can you arrange private site visits?",
+    a: "Yes. We arrange accompanied visits to sample residences and show flats at a time that suits you, including weekends.",
+  },
+  {
+    q: "Do you assist NRI buyers?",
+    a: "We regularly advise NRI clients, including remote shortlisting, video walkthroughs, documentation and coordination with banks and legal advisors.",
+  },
+  {
+    q: "Can I get early access to new launches?",
+    a: "Through our developer associations we are often able to share pre-launch information and inventory before public launch. Register your interest and we will contact you.",
+  },
+];
