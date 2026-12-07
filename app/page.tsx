@@ -20,8 +20,8 @@ export default function Home() {
       <section className="hero">
         <Parallax className="hero__media">
           <Image
-            src="/hero/south-mumbai-imperial-twilight.jpg"
-            alt="Aerial twilight view of South Mumbai twin crowned luxury towers, Malabar Hill, and the illuminated coastline along the Arabian Sea"
+            src="/hero/south-mumbai-dusk.jpg"
+            alt="Aerial dusk view of South Mumbai twin luxury towers overlooking Malabar Hill, Marine Drive, and the Arabian Sea"
             fill
             preload
             sizes="100vw"

@@ -3776,7 +3776,7 @@ html:not(.is-revealing):not(.is-loaded) .hero__title-lg {
 
   /* hero */
   .hero__media img {
-    object-position: 58% center;
+    object-position: 64% center;
   }
   .hero__content {
     padding-top: 80px;
