@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
 import { Arrow } from "./Icons";
 
 type Props = {
@@ -13,35 +14,21 @@ type Props = {
   interest?: string;
 };
 
-type Errors = Partial<Record<"name" | "phone" | "email", string>>;
-
-/**
- * Lead capture form. Front-end only for now: on submit it validates and
- * shows a confirmation. Wire `submitLead` to the CRM / API in the backend phase.
- */
-async function submitLead(data: Record<string, string>) {
-  // TODO(backend): POST to /api/leads, push to CRM, trigger WhatsApp / email.
-  console.info("Lead (not yet sent anywhere):", data);
-  await new Promise((r) => setTimeout(r, 600));
-}
-
+/** Lead capture form. Sends through lib/leads.ts (front-end only for now). */
 export default function EnquiryForm({ project, dark, compact, submitLabel = "Request a call back", interest = "New launch" }: Props) {
   const uid = useId();
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<LeadErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    const next: Errors = {};
-    if (!data.name?.trim()) next.name = "Please tell us your name.";
-    if (!/^[+\d][\d\s-]{7,}$/.test(data.phone?.trim() ?? "")) next.phone = "Please enter a valid phone number.";
-    if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) next.email = "Please check your email address.";
+    const next = validateLead(data);
     setErrors(next);
     if (Object.keys(next).length) return;
 
     setState("sending");
-    await submitLead({ ...data, page: window.location.pathname });
+    await submitLead("enquiry", data);
     setState("done");
   }
 

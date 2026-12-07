@@ -6,10 +6,12 @@ import EnquiryForm from "@/components/EnquiryForm";
 import { Arrow } from "@/components/Icons";
 import JsonLd, { projectLd } from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
+import ProjectActions from "@/components/ProjectActions";
 import ProjectCard from "@/components/ProjectCard";
+import ProjectTabs from "@/components/ProjectTabs";
 import Reveal from "@/components/Reveal";
-import { getDeveloper, getLocation, getProject, projects } from "@/lib/data";
-import { whatsappLink } from "@/lib/site";
+import { brochureFor } from "@/lib/assets";
+import { bhkTypes, connectivity, getDeveloper, getLocation, getProject, projects } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -54,14 +56,13 @@ export default async function ProjectPage({ params }: Props) {
           { name: p.name, href: `/projects/${p.slug}` },
         ]}
       >
-        <div className="hero__ctas" style={{ marginTop: 36 }}>
-          <a href="#enquire-project" className="btn btn--accent">
-            Request brochure &amp; price <Arrow />
-          </a>
-          <a href={whatsappLink(`Hello, I am interested in ${p.name}, ${loc.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn--light">
-            WhatsApp
-          </a>
-        </div>
+        <ProjectActions
+          slug={p.slug}
+          projectName={p.name}
+          areaName={loc.name}
+          configurations={p.configurations}
+          brochureUrl={brochureFor(p.slug)}
+        />
       </PageHero>
 
       <section className="section--tight" style={{ paddingBottom: 0 }}>
@@ -120,7 +121,27 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section--tight" style={{ paddingTop: 0 }}>
+      <section className="section section--white">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Plans, amenities &amp; location</p>
+              <h2 className="display display-m">Inside {p.name}</h2>
+            </div>
+          </div>
+          <ProjectTabs
+            projectName={p.name}
+            address={p.address}
+            bhk={bhkTypes(p.configurations)}
+            carpet={p.carpet}
+            amenities={p.amenities}
+            connectivity={connectivity[p.location] ?? []}
+            brochureUrl={brochureFor(p.slug)}
+          />
+        </div>
+      </section>
+
+      <section className="section--tight">
         <div className="container">
           <div className="gallery">
             {p.gallery.slice(0, 3).map((src, i) => (

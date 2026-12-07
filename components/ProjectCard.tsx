@@ -1,6 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import { getLocation, type Project } from "@/lib/data";
+import { brochureFor } from "@/lib/assets";
+import { getDeveloper, getLocation, type Project } from "@/lib/data";
+import ProjectQuickView from "./ProjectQuickView";
 
 export default function ProjectCard({
   project,
@@ -10,16 +10,30 @@ export default function ProjectCard({
   sizes?: string;
 }) {
   const loc = getLocation(project.location);
+  const dev = getDeveloper(project.developer);
+
   return (
-    <Link href={`/projects/${project.slug}`} className="card">
-      <Image src={project.image} alt={`${project.name}, ${loc?.name}`} fill sizes={sizes} />
-      <div className="card__body">
-        <h3 className="card__title">{project.name}</h3>
-        <div className="card__meta">
-          <span>{loc?.name}</span>
-          <span>{project.configurations.replace(" Residences", "")}</span>
-        </div>
-      </div>
-    </Link>
+    <ProjectQuickView
+      sizes={sizes}
+      project={{
+        slug: project.slug,
+        name: project.name,
+        developerName: dev?.name ?? "",
+        areaName: loc?.name ?? project.address,
+        status: project.status,
+        configurations: project.configurations,
+        carpet: project.carpet,
+        possession: project.possession,
+        price: project.price,
+        rera: project.rera,
+        tagline: project.tagline,
+        summary: project.summary,
+        highlights: project.highlights,
+        image: project.image,
+        gallery: project.gallery,
+        ribbon: project.ribbon,
+        brochureUrl: brochureFor(project.slug),
+      }}
+    />
   );
 }

@@ -1,3 +1,4 @@
+import media from "./media.json";
 import { photo } from "./site";
 
 /**
@@ -31,6 +32,8 @@ export type Project = {
   image: string;
   gallery: string[];
   featured?: boolean;
+  /** Short ribbon on the card. Use on one or two projects only. */
+  ribbon?: string;
 };
 
 export type Developer = {
@@ -202,6 +205,7 @@ export const projects: Project[] = [
     amenities: commonAmenities,
     image: photo("1582407947304-fd86f028f716"),
     gallery: [photo("1600210492486-724fe5c67fb0"), photo("1600607687939-ce8a6c25118c"), photo("1600585152220-90363fe7e115")],
+    ribbon: "New launch",
     featured: true,
   },
   {
@@ -250,6 +254,7 @@ export const projects: Project[] = [
     amenities: commonAmenities,
     image: photo("1503174971373-b1f69850bded"),
     gallery: [photo("1600573472550-8090b5e0745e"), photo("1631679706909-1844bbd07221"), photo("1616594039964-ae9021a400a0")],
+    ribbon: "Limited residences",
     featured: true,
   },
   {
@@ -394,6 +399,164 @@ export const listings: Listing[] = [
   { slug: "powai-2bhk", title: "Lakeside apartment", area: "Powai", city: "Mumbai", type: "Resale", configuration: "2 BHK", size: "1,050 sq. ft.", price: "₹ 2.6 Cr", image: photo("1618221195710-dd6b41faaea6") },
   { slug: "vashi-3bhk", title: "Bay-view residence", area: "Vashi", city: "Navi Mumbai", type: "Rent", configuration: "3 BHK", size: "1,500 sq. ft.", price: "₹ 1.1 L / month", image: photo("1600585152220-90363fe7e115") },
 ];
+
+/* PLACEHOLDER details for each listing page. */
+export type ListingDetails = {
+  description: string;
+  floor: string;
+  furnishing: string;
+  parking: string;
+  facing: string;
+  highlights: string[];
+  gallery: string[];
+};
+
+export const listingDetails: Record<string, ListingDetails> = {
+  "worli-sea-view-4bhk": {
+    description: "A generous four-bedroom residence on a high floor, with an uninterrupted view of the Arabian Sea from the living room and the master bedroom.",
+    floor: "32nd of 45",
+    furnishing: "Semi-furnished",
+    parking: "2 covered",
+    facing: "West, sea-facing",
+    highlights: ["Full sea view", "Private lift lobby", "Clubhouse and pool", "Close to the Sea Link"],
+    gallery: [photo("1600121848594-d8644e57abab"), photo("1616594039964-ae9021a400a0"), photo("1600585152220-90363fe7e115")],
+  },
+  "bandra-west-3bhk": {
+    description: "A light-filled three-bedroom home on a quiet Pali Hill lane, minutes from Bandra's cafés and promenade.",
+    floor: "6th of 12",
+    furnishing: "Fully furnished",
+    parking: "1 covered",
+    facing: "North-east",
+    highlights: ["Quiet residential lane", "Fully furnished", "Balcony off the living room", "Pet friendly"],
+    gallery: [photo("1560448204-e02f11c3d0e2"), photo("1631679706909-1844bbd07221"), photo("1600566752355-35792bedcfea")],
+  },
+  "lower-parel-3bhk": {
+    description: "A three-bedroom home in a modern tower, close to Lower Parel's offices, restaurants and retail.",
+    floor: "24th of 60",
+    furnishing: "Unfurnished",
+    parking: "2 covered",
+    facing: "South, city view",
+    highlights: ["High floor city view", "Walk to offices", "Full amenity floor", "Concierge"],
+    gallery: [photo("1617806118233-18e1de247200"), photo("1600607687939-ce8a6c25118c"), photo("1600585152220-90363fe7e115")],
+  },
+  "juhu-4bhk": {
+    description: "A spacious, fully furnished family home a short walk from Juhu Beach, in a well-run society with good security.",
+    floor: "4th of 8",
+    furnishing: "Fully furnished",
+    parking: "2 covered",
+    facing: "West",
+    highlights: ["Near Juhu Beach", "Fully furnished", "Large living and dining", "Family-friendly society"],
+    gallery: [photo("1631679706909-1844bbd07221"), photo("1618221195710-dd6b41faaea6"), photo("1616594039964-ae9021a400a0")],
+  },
+  "powai-2bhk": {
+    description: "A well-planned two-bedroom apartment overlooking Powai Lake, in a complex with gardens and a clubhouse.",
+    floor: "11th of 20",
+    furnishing: "Semi-furnished",
+    parking: "1 covered",
+    facing: "East, lake view",
+    highlights: ["Lake view", "Gated complex", "Clubhouse and gym", "Near Hiranandani Gardens"],
+    gallery: [photo("1618221195710-dd6b41faaea6"), photo("1600566753086-00f18fb6b3ea"), photo("1600585152220-90363fe7e115")],
+  },
+  "vashi-3bhk": {
+    description: "A bright three-bedroom residence with views over the bay, well connected to the Sion Panvel Highway and the Vashi bridge.",
+    floor: "14th of 22",
+    furnishing: "Semi-furnished",
+    parking: "1 covered",
+    facing: "West, bay view",
+    highlights: ["Bay view", "Close to Vashi station", "Clubhouse and pool", "Good road connectivity"],
+    gallery: [photo("1600585152220-90363fe7e115"), photo("1560448204-e02f11c3d0e2"), photo("1600607687939-ce8a6c25118c")],
+  },
+};
+
+export const getListing = (slug: string) => listings.find((l) => l.slug === slug);
+
+/* ------------------------------ Location & map data ------------------------------ */
+/* PLACEHOLDER: approximate drive times (off-peak) and approximate pin positions. Verify before launch. */
+
+export const connectivity: Record<string, { place: string; time: string }[]> = {
+  worli: [
+    { place: "Bandra Worli Sea Link", time: "5 min" },
+    { place: "Lower Parel", time: "10 min" },
+    { place: "BKC", time: "15 min" },
+    { place: "Nariman Point", time: "25 min" },
+    { place: "Mumbai Airport", time: "35 min" },
+  ],
+  "malabar-hill": [
+    { place: "Marine Drive", time: "5 min" },
+    { place: "Nariman Point", time: "12 min" },
+    { place: "Coastal Road", time: "8 min" },
+    { place: "BKC", time: "30 min" },
+    { place: "Mumbai Airport", time: "45 min" },
+  ],
+  mahalaxmi: [
+    { place: "Haji Ali", time: "5 min" },
+    { place: "Lower Parel", time: "8 min" },
+    { place: "Worli", time: "10 min" },
+    { place: "BKC", time: "20 min" },
+    { place: "Mumbai Airport", time: "40 min" },
+  ],
+  prabhadevi: [
+    { place: "Worli Sea Face", time: "5 min" },
+    { place: "Dadar", time: "8 min" },
+    { place: "Lower Parel", time: "10 min" },
+    { place: "BKC", time: "15 min" },
+    { place: "Mumbai Airport", time: "35 min" },
+  ],
+  "lower-parel": [
+    { place: "Worli", time: "8 min" },
+    { place: "Mahalaxmi", time: "8 min" },
+    { place: "BKC", time: "20 min" },
+    { place: "Nariman Point", time: "25 min" },
+    { place: "Mumbai Airport", time: "40 min" },
+  ],
+  sion: [
+    { place: "Eastern Freeway", time: "5 min" },
+    { place: "BKC", time: "12 min" },
+    { place: "Dadar", time: "10 min" },
+    { place: "Navi Mumbai", time: "30 min" },
+    { place: "Mumbai Airport", time: "25 min" },
+  ],
+};
+
+/** [latitude, longitude], approximate. */
+export const projectCoords: Record<string, [number, number]> = {
+  "trump-tower-mumbai": [19.008, 72.817],
+  "godrej-trilogy": [19.012, 72.818],
+  beaumonte: [19.041, 72.864],
+  "lodha-malabar": [18.948, 72.798],
+  "three-sixty-west": [19.001, 72.816],
+  "raheja-vivarea": [18.981, 72.823],
+  "piramal-mahalaxmi": [18.984, 72.826],
+  "rustomjee-crown": [19.015, 72.827],
+  "birla-niyaara": [19.006, 72.82],
+};
+
+/** Bedroom counts in a configuration string, e.g. "2, 3 & 4 BHK Residences" → [2, 3, 4]. */
+export const bhkTypes = (configurations: string) =>
+  (configurations.match(/\d+/g) ?? []).map(Number).filter((n) => n > 0 && n < 10);
+
+/* ------------------------------ Drop-in media overrides ------------------------------ */
+/* Real photos placed in /public/projects/<slug>/ or /public/listings/<slug>/ replace
+   the placeholder photography above (see scripts/scan-media.mjs). */
+
+type MediaSet = { hero: string | null; gallery: string[] };
+const projectMedia = media.projects as Record<string, MediaSet>;
+const listingMedia = media.listings as Record<string, MediaSet>;
+
+for (const p of projects) {
+  const m = projectMedia[p.slug];
+  if (m?.hero) p.image = m.hero;
+  if (m?.gallery.length) p.gallery = m.gallery;
+}
+for (const l of listings) {
+  const m = listingMedia[l.slug];
+  if (m?.hero) l.image = m.hero;
+  if (m?.gallery.length && listingDetails[l.slug]) listingDetails[l.slug].gallery = m.gallery;
+}
+
+export const developerLogos = media.developers as Record<string, string>;
+export const brochures = media.brochures as Record<string, string>;
+export const heroVideo = media.heroVideo as string | null;
 
 /* ------------------------------------ Helpers ------------------------------------ */
 

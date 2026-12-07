@@ -1,8 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
-import { developers } from "@/lib/data";
+import { developerLogos, developers } from "@/lib/data";
 
 /**
  * Continuous strip of developer logos.
@@ -10,16 +8,8 @@ import { developers } from "@/lib/data";
  * automatically; until then a typographic wordmark is shown in its place.
  * Logos are rendered in a single tone so mismatched brand colours stay quiet.
  */
-function findLogo(slug: string) {
-  for (const ext of ["svg", "png", "webp"]) {
-    const rel = `/developers/${slug}.${ext}`;
-    if (fs.existsSync(path.join(process.cwd(), "public", rel))) return rel;
-  }
-  return null;
-}
-
 export default function DeveloperMarquee() {
-  const items = developers.map((d) => ({ ...d, logo: findLogo(d.slug) }));
+  const items = developers.map((d) => ({ ...d, logo: developerLogos[d.slug] ?? null }));
 
   const row = (dup: boolean) =>
     items.map((d) => (

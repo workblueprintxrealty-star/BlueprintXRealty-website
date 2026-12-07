@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { developers, locations, projects } from "@/lib/data";
+import { developers, listings, locations, projects } from "@/lib/data";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [p.image],
     })),
+    ...listings.map((l) => ({ url: u(`/resale-rentals/${l.slug}`), changeFrequency: "weekly" as const, priority: 0.7, images: [l.image] })),
     ...locations.map((l) => ({ url: u(`/locations/${l.slug}`), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...developers.map((d) => ({ url: u(`/developers/${d.slug}`), changeFrequency: "monthly" as const, priority: 0.6 })),
   ];

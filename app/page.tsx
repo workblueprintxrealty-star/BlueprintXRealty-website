@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import RollingNumber from "@/components/RollingNumber";
 import Parallax from "@/components/Parallax";
 import { CtaBand, Faq, Marquee } from "@/components/Sections";
-import { faqs, listings, locations, projects } from "@/lib/data";
+import { faqs, heroVideo, listings, locations, projects } from "@/lib/data";
 import { photo, site } from "@/lib/site";
 
 export default function Home() {
@@ -20,13 +20,19 @@ export default function Home() {
       <section className="hero">
         <Parallax className="hero__media">
           <Image
-            src={photo("1562979314-bee7453e911c")}
-            alt="The Bandra Worli Sea Link at dusk"
+            src="/hero/south-mumbai-imperial-twilight.jpg"
+            alt="Aerial twilight view of South Mumbai twin crowned luxury towers, Malabar Hill, and the illuminated coastline along the Arabian Sea"
             fill
             preload
             sizes="100vw"
-            quality={85}
+            quality={100}
           />
+          {heroVideo && (
+            // Drop public/video/hero.mp4 in to replace the still with a muted, looping film.
+            <video className="hero__video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+              <source src={heroVideo} type={heroVideo.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+            </video>
+          )}
         </Parallax>
         <div className="container hero__content">
           <div className="hero__copy">

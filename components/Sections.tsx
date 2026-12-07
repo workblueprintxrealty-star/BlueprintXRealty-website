@@ -83,8 +83,11 @@ export function Faq({
           <p className="eyebrow">Need to know</p>
           <h2 className="display faq__title">{title}</h2>
           <p className="lede" style={{ marginTop: 32, maxWidth: "22em" }}>
-            Anything else? <Link href="/contact" className="link-line" style={{ marginLeft: 6 }}>Ask us <Arrow /></Link>
+            Anything else?
           </p>
+          <Link href="/contact" className="link-line" style={{ marginTop: 14 }}>
+            Ask us <Arrow />
+          </Link>
         </Reveal>
         <Reveal className="faq__list" delay={0.1}>
           {items.map((f, i) => (

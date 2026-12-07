@@ -22,7 +22,13 @@ The opening animation plays once per browser tab. Add `?intro` to the URL to rep
 | Projects, developers, neighbourhoods, resale/rental listings, FAQs | `lib/data.ts` |
 | Colours, fonts, layout | `app/globals.css` |
 | Logo files | `public/brand/` |
-| Developer logos (optional) | `public/developers/<developer-slug>.svg` or `.png`, picked up automatically |
+| Developer logos | `public/developers/<developer-slug>.svg` (or `.png`) |
+| Project photos | `public/projects/<project-slug>/hero.jpg`, `gallery-1.jpg`, `gallery-2.jpg`… |
+| Listing photos | `public/listings/<listing-slug>/hero.jpg`, `gallery-1.jpg`… |
+| Brochures | `public/brochures/<project-slug>.pdf` (the brochure form then downloads it) |
+| Hero video | `public/video/hero.mp4` (muted, looping; keep it under ~8 MB) |
+
+Drop-in files are found by `scripts/scan-media.mjs`, which runs automatically before `npm run dev` and `npm run build` and writes `lib/media.json`. Restart the dev server after adding files.
 
 Everything marked `PLACEHOLDER` (stats, prices, RERA numbers, testimonial, address, stock photos) must be replaced before launch.
 
@@ -35,5 +41,5 @@ Everything marked `PLACEHOLDER` (stats, prices, RERA numbers, testimonial, addre
 
 ## Not built yet
 
-- Enquiry forms validate and show a confirmation, but do not send anywhere yet (`components/EnquiryForm.tsx`, `submitLead`).
-- Resale and rental listings open WhatsApp; they have no detail pages yet.
+- Forms (enquiry, brochure, site visit, shortlist) validate and confirm, but do not send anywhere yet. All of them go through `lib/leads.ts` (`submitLead`): connect that one function to the backend.
+- The projects map uses OpenStreetMap tiles. For heavy production traffic, switch to a keyed tile provider in `components/ProjectsMap.tsx`.

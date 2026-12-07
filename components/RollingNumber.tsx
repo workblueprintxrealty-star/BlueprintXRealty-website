@@ -35,7 +35,7 @@ export default function RollingNumber({ value, duration = 2.4 }: { value: string
       {chars.map((c, i) => {
         if (!/\d/.test(c)) {
           return (
-            <span key={i} className="roll__char" aria-hidden="true">
+            <span key={i} className={`roll__char${c === "₹" ? " rupee" : ""}`} aria-hidden="true">
               {c}
             </span>
           );

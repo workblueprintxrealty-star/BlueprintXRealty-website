@@ -5,13 +5,12 @@ import Header from "@/components/Header";
 import { WhatsAppIcon } from "@/components/Icons";
 import JsonLd, { organizationLd } from "@/components/JsonLd";
 import Preloader from "@/components/Preloader";
-import ScrollProgress from "@/components/ScrollProgress";
 import { site, whatsappLink } from "@/lib/site";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
   variable: "--font-serif",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500"],
   style: ["normal", "italic"],
   display: "swap",
@@ -19,7 +18,7 @@ const serif = Cormorant_Garamond({
 
 const sans = Jost({
   variable: "--font-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
@@ -75,7 +74,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <Preloader />
-        <ScrollProgress />
         <a href="#main" className="sr-only">
           Skip to content
         </a>

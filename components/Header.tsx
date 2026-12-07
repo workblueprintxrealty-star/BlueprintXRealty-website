@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import ShortlistLink from "./ShortlistLink";
 
 export default function Header() {
   const pathname = usePathname();
@@ -43,6 +44,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="header__actions">
+            <ShortlistLink />
             <Link href="/contact" className="btn btn--light">
               Enquire
             </Link>
@@ -61,7 +63,7 @@ export default function Header() {
           </button>
         </div>
         <nav aria-label="Mobile">
-          {[...site.nav, { href: "/contact", label: "Contact" }].map((item) => (
+          {[...site.nav, { href: "/shortlist", label: "Shortlist" }, { href: "/contact", label: "Contact" }].map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
               {item.label}
             </Link>
