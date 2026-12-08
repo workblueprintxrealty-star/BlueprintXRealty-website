@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
+import LaunchCircle from "@/components/LaunchCircle";
 import { CtaBand } from "@/components/Sections";
 import { getLocation, locations, projectsByLocation } from "@/lib/data";
 
@@ -75,6 +76,8 @@ export default async function LocationPage({ params }: Props) {
           )}
         </div>
       </section>
+
+      <LaunchCircle neighbourhoods={locations.map((x) => x.name)} preselect={l.name} />
 
       <CtaBand title={<>Find your home in <em>{l.name}.</em></>} />
     </>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import DeveloperMarquee from "@/components/DeveloperMarquee";
 import { Arrow } from "@/components/Icons";
+import LaunchCircle from "@/components/LaunchCircle";
 import ListingCard from "@/components/ListingCard";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
@@ -128,6 +129,8 @@ export default function Home() {
         </div>
         <DeveloperMarquee />
       </section>
+
+      <LaunchCircle neighbourhoods={locations.map((l) => l.name)} />
 
       {/* -------------------------------------------- Resale & rentals */}
       <section className="section section--white">

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
+import Gallery from "@/components/Gallery";
 import { Arrow } from "@/components/Icons";
 import JsonLd, { projectLd } from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
@@ -143,13 +143,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <section className="section--tight">
         <div className="container">
-          <div className="gallery">
-            {p.gallery.slice(0, 3).map((src, i) => (
-              <figure key={src}>
-                <Image src={src} alt={`${p.name}, image ${i + 1}`} fill sizes={i === 0 ? "(max-width: 760px) 100vw, 66vw" : "33vw"} />
-              </figure>
-            ))}
-          </div>
+          <Gallery images={[...p.gallery, p.image]} title={p.name} />
         </div>
       </section>
 

@@ -5,7 +5,7 @@
  * TODO(backend): POST to /api/leads, then push to the CRM / Google Sheet and
  * notify the team on WhatsApp and email.
  */
-export type LeadSource = "enquiry" | "brochure" | "site-visit" | "quote" | "shortlist" | "listing";
+export type LeadSource = "enquiry" | "brochure" | "site-visit" | "quote" | "shortlist" | "listing" | "launch-circle";
 
 export async function submitLead(source: LeadSource, data: Record<string, string>) {
   const lead = { source, ...data, page: typeof window !== "undefined" ? window.location.pathname : "" };

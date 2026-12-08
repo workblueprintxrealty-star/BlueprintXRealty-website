@@ -11,7 +11,8 @@ export default function Parallax({ children, className, speed = 0.35 }: { childr
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Off for reduced motion and on phones, where it looks jumpy and adds nothing.
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 760px)").matches) return;
     let frame = 0;
     const update = () => {
       frame = 0;

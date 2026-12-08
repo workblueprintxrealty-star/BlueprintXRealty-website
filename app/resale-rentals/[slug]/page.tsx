@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
+import Gallery from "@/components/Gallery";
 import { Arrow } from "@/components/Icons";
 import JsonLd, { abs } from "@/components/JsonLd";
 import ListingActions from "@/components/ListingActions";
@@ -130,13 +130,7 @@ export default async function ListingPage({ params }: Props) {
       {d && (
         <section className="section--tight" style={{ paddingTop: 0 }}>
           <div className="container">
-            <div className="gallery">
-              {d.gallery.slice(0, 3).map((src, i) => (
-                <figure key={src}>
-                  <Image src={src} alt={`${heading}, image ${i + 1}`} fill sizes={i === 0 ? "(max-width: 760px) 100vw, 66vw" : "33vw"} />
-                </figure>
-              ))}
-            </div>
+            <Gallery images={[...d.gallery, l.image].filter((x, i, arr) => arr.indexOf(x) === i)} title={heading} />
           </div>
         </section>
       )}
