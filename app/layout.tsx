@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { WhatsAppIcon } from "@/components/Icons";
 import JsonLd, { organizationLd } from "@/components/JsonLd";
 import Preloader from "@/components/Preloader";
+import PublicOnly from "@/components/PublicOnly";
+import Tracker from "@/components/Tracker";
 import { site, whatsappLink } from "@/lib/site";
 import "./globals.css";
 
@@ -73,16 +76,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
       </head>
       <body>
-        <Preloader />
-        <a href="#main" className="sr-only">
-          Skip to content
-        </a>
-        <Header />
+        {/* public chrome: hidden inside /admin */}
+        <Suspense fallback={null}>
+          <PublicOnly>
+            <Preloader />
+            <a href="#main" className="sr-only">
+              Skip to content
+            </a>
+            <Header />
+            <Tracker />
+          </PublicOnly>
+        </Suspense>
         <main id="main">{children}</main>
-        <Footer />
-        <a className="wa-float" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-          <WhatsAppIcon />
-        </a>
+        <Suspense fallback={null}>
+          <PublicOnly>
+            <Footer />
+            <a className="wa-float" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+              <WhatsAppIcon />
+            </a>
+          </PublicOnly>
+        </Suspense>
         <JsonLd data={organizationLd()} />
       </body>
     </html>

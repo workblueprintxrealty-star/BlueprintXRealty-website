@@ -1,17 +1,18 @@
+import { saveLead } from "@/app/actions/leads";
+
 /**
  * Single place every form on the site sends its lead through.
- * Front-end only for now: it logs and resolves.
+ * Saved to Supabase (public.leads) and shown in the admin panel under Leads.
  *
- * TODO(backend): POST to /api/leads, then push to the CRM / Google Sheet and
- * notify the team on WhatsApp and email.
+ * TODO: optional instant notification (email / WhatsApp) to the team on each new lead.
  */
 export type LeadSource = "enquiry" | "brochure" | "site-visit" | "quote" | "shortlist" | "listing" | "launch-circle";
 
 export async function submitLead(source: LeadSource, data: Record<string, string>) {
-  const lead = { source, ...data, page: typeof window !== "undefined" ? window.location.pathname : "" };
-  console.info("Lead (not yet sent anywhere):", lead);
-  await new Promise((r) => setTimeout(r, 600));
-  return lead;
+  const lead = { ...data, page: typeof window !== "undefined" ? window.location.pathname : "" };
+  const { ok } = await saveLead(source, lead);
+  if (!ok) console.warn("Lead could not be saved", source);
+  return { source, ...lead };
 }
 
 export type LeadErrors = Partial<Record<"name" | "phone" | "email", string>>;

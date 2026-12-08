@@ -3,8 +3,8 @@ import AltRows from "@/components/AltRows";
 import ListingsExplorer from "@/components/ListingsExplorer";
 import PageHero from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
-import { listings } from "@/lib/data";
 import { photo } from "@/lib/site";
+import { getCatalog } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Resale & Rental Apartments in Mumbai and Navi Mumbai",
@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resale-rentals" },
 };
 
-export default function ResaleRentalsPage() {
+export default async function ResaleRentalsPage() {
+  const { listings } = await getCatalog();
   return (
     <>
       <PageHero

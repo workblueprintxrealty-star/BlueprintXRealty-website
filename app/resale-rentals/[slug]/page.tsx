@@ -10,19 +10,21 @@ import ListingCard from "@/components/ListingCard";
 import Money from "@/components/Money";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { getListing, listingDetails, listings } from "@/lib/data";
+import { getCatalog } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return listings.map((l) => ({ slug: l.slug }));
+export async function generateStaticParams() {
+  const { listings } = await getCatalog();
+  return listings.length ? listings.map((l) => ({ slug: l.slug })) : [{ slug: "none" }];
 }
 
 const typeLabel = (t: "Resale" | "Rent") => (t === "Rent" ? "for rent" : "for sale");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const l = getListing(slug);
+  const { listings, listingDetails } = await getCatalog();
+  const l = listings.find((x) => x.slug === slug);
   if (!l) return {};
   const title = `${l.configuration} ${typeLabel(l.type)} in ${l.area}, ${l.city}`;
   return {
@@ -35,7 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ListingPage({ params }: Props) {
   const { slug } = await params;
-  const l = getListing(slug);
+  const { listings, listingDetails } = await getCatalog();
+  const l = listings.find((x) => x.slug === slug);
   if (!l) notFound();
   const d = listingDetails[l.slug];
   const heading = `${l.configuration}, ${l.area}`;

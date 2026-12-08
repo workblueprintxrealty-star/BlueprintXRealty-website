@@ -99,10 +99,10 @@ export default function ProjectsExplorer({
       {view === "map" && list.length ? (
         <ProjectsMap
           pins={list
-            .filter((p) => projectCoords[p.slug])
+            .filter((p) => p.coords ?? projectCoords[p.slug])
             .map((p) => ({
               project: p,
-              pos: projectCoords[p.slug],
+              pos: (p.coords ?? projectCoords[p.slug]) as [number, number],
               area: locations.find((l) => l.slug === p.location)?.name ?? "",
             }))}
         />

@@ -7,8 +7,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85, 100],
-    // Placeholder photography. Replace with your own CDN / storage host later.
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+    remotePatterns: [
+      // property photos uploaded from the admin panel
+      { protocol: "https", hostname: "ik.imagekit.io", pathname: "/**" },
+      // placeholder photography in the sample content
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+    ],
   },
 };
 

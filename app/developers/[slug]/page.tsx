@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import ProjectCard from "@/components/ProjectCard";
 import { CtaBand } from "@/components/Sections";
-import { developers, getDeveloper, projectsByDeveloper } from "@/lib/data";
+import { developers, getDeveloper } from "@/lib/data";
 import { photo } from "@/lib/site";
+import { getCatalog } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,7 +28,7 @@ export default async function DeveloperPage({ params }: Props) {
   const { slug } = await params;
   const d = getDeveloper(slug);
   if (!d) notFound();
-  const list = projectsByDeveloper(d.slug);
+  const list = (await getCatalog()).projects.filter((p) => p.developer === d.slug);
 
   return (
     <>

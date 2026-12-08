@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ProjectsExplorer from "@/components/ProjectsExplorer";
 import { CtaBand } from "@/components/Sections";
-import { developers, locations, projects } from "@/lib/data";
+import { developers, locations } from "@/lib/data";
 import { photo } from "@/lib/site";
+import { getCatalog } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "New Luxury Projects in South Mumbai",
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const { projects } = await getCatalog();
   return (
     <>
       <PageHero

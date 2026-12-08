@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ShortlistView from "@/components/ShortlistView";
-import { developers, locations, projects } from "@/lib/data";
+import { developers, locations } from "@/lib/data";
 import { photo } from "@/lib/site";
+import { getCatalog } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Your Shortlist",
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function ShortlistPage() {
+export default async function ShortlistPage() {
+  const { projects } = await getCatalog();
   return (
     <>
       <PageHero

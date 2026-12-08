@@ -5,7 +5,8 @@ import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import LaunchCircle from "@/components/LaunchCircle";
 import { CtaBand } from "@/components/Sections";
-import { getLocation, locations, projectsByLocation } from "@/lib/data";
+import { getLocation, locations } from "@/lib/data";
+import { getCatalog } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,7 +30,7 @@ export default async function LocationPage({ params }: Props) {
   const { slug } = await params;
   const l = getLocation(slug);
   if (!l) notFound();
-  const list = projectsByLocation(l.slug);
+  const list = (await getCatalog()).projects.filter((p) => p.location === l.slug);
 
   return (
     <>

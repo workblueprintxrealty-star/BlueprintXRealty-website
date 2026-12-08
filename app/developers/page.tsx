@@ -4,8 +4,9 @@ import { Arrow } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { CtaBand } from "@/components/Sections";
-import { developers, projectsByDeveloper } from "@/lib/data";
+import { developers } from "@/lib/data";
 import { photo } from "@/lib/site";
+import { getCatalog } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Developers We Represent in Mumbai",
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/developers" },
 };
 
-export default function DevelopersPage() {
+export default async function DevelopersPage() {
+  const { projects } = await getCatalog();
+  const projectsByDeveloper = (slug: string) => projects.filter((p) => p.developer === slug);
   return (
     <>
       <PageHero

@@ -11,17 +11,20 @@ import ProjectCard from "@/components/ProjectCard";
 import ProjectTabs from "@/components/ProjectTabs";
 import Reveal from "@/components/Reveal";
 import { brochureFor } from "@/lib/assets";
-import { bhkTypes, connectivity, getDeveloper, getLocation, getProject, projects } from "@/lib/data";
+import { bhkTypes, connectivity, getDeveloper, getLocation } from "@/lib/data";
+import { getCatalog } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const { projects } = await getCatalog();
+  // at least one entry is required; an unknown slug simply 404s
+  return projects.length ? projects.map((p) => ({ slug: p.slug })) : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProject(slug);
+  const p = (await getCatalog()).projects.find((x) => x.slug === slug);
   if (!p) return {};
   const loc = getLocation(p.location);
   const dev = getDeveloper(p.developer);
@@ -36,7 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const p = getProject(slug);
+  const { projects } = await getCatalog();
+  const p = projects.find((x) => x.slug === slug);
   if (!p) notFound();
   const loc = getLocation(p.location)!;
   const dev = getDeveloper(p.developer)!;

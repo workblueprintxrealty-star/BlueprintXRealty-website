@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# allow the template, keep real env files private
+!.env.example
+
+# seed script upload cache (ImageKit file ids)
+scripts/.seed-uploads.json

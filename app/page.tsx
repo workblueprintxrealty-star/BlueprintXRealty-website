@@ -9,10 +9,12 @@ import Reveal from "@/components/Reveal";
 import RollingNumber from "@/components/RollingNumber";
 import Parallax from "@/components/Parallax";
 import { CtaBand, Faq, Marquee } from "@/components/Sections";
-import { faqs, heroVideo, listings, locations, projects } from "@/lib/data";
+import { faqs, heroVideo, locations } from "@/lib/data";
 import { photo, site } from "@/lib/site";
+import { getCatalog } from "@/lib/content";
 
-export default function Home() {
+export default async function Home() {
+  const { projects, listings } = await getCatalog();
   const featured = projects.filter((p) => p.featured);
 
   return (

@@ -34,6 +34,8 @@ export type Project = {
   featured?: boolean;
   /** Short ribbon on the card. Use on one or two projects only. */
   ribbon?: string;
+  /** [latitude, longitude] for the map view; sample projects use projectCoords. */
+  coords?: [number, number];
 };
 
 export type Developer = {
