@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Arrow } from "@/components/Icons";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { CtaBand } from "@/components/Sections";
@@ -45,7 +44,7 @@ export default async function DevelopersPage() {
                   </div>
                   <span className="dev__count">
                     {count ? `${count} ${count > 1 ? "projects" : "project"}` : "View profile"}
-                    <Arrow />
+
                   </span>
                 </Link>
               );

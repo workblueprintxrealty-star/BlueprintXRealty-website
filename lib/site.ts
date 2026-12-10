@@ -1,3 +1,5 @@
+import sitePhotos from "./site-photos.json";
+
 /**
  * Global site configuration.
  * Everything a non-developer may need to change (contact details, numbers,
@@ -65,4 +67,14 @@ export const whatsappLink = (text = "Hello, I would like to know more about your
 
 /** Unsplash helper: swap for real project photography later. */
 export const photo = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80`;
+  (sitePhotos as Record<string, string>)[id] ??
+  // not yet moved to ImageKit (run scripts/upload-site-photos.mjs): ask Unsplash for a sized file
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=2400`;
+
+/** Adds a width to an image URL, for ImageKit (tr=w-…) or Unsplash (w=…) links. */
+export const sized = (url: string, w: number) =>
+  url.includes("ik.imagekit.io")
+    ? `${url}${url.includes("?") ? "&" : "?"}tr=w-${w}`
+    : url.includes("images.unsplash.com")
+      ? `${url.replace(/&w=\d+/, "")}&w=${w}`
+      : url;

@@ -6,7 +6,18 @@ import { useEffect, useRef, type ReactNode } from "react";
  * Moves its content slower than the page scroll (parallax).
  * `speed` 0.35 = the image travels at 35% of the scroll distance.
  */
-export default function Parallax({ children, className, speed = 0.35 }: { children: ReactNode; className?: string; speed?: number }) {
+export default function Parallax({
+  children,
+  className,
+  speed = 0.35,
+  through = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  speed?: number;
+  /** For mid-page sections: drift across the whole time the section is on screen, centred on the viewport middle. */
+  through?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,8 +29,10 @@ export default function Parallax({ children, className, speed = 0.35 }: { childr
       frame = 0;
       const host = el.parentElement!;
       const rect = host.getBoundingClientRect();
-      if (rect.bottom < 0) return; // off screen, skip work
-      const y = Math.max(0, -rect.top) * speed;
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return; // off screen, skip work
+      const y = through
+        ? (window.innerHeight / 2 - (rect.top + rect.height / 2)) * speed
+        : Math.max(0, -rect.top) * speed;
       el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
     };
     const onScroll = () => {
@@ -33,7 +46,7 @@ export default function Parallax({ children, className, speed = 0.35 }: { childr
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [speed]);
+  }, [speed, through]);
 
   return (
     <div ref={ref} className={className} style={{ willChange: "transform" }}>

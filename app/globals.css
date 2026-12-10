@@ -618,31 +618,22 @@ button:hover > .arrow {
 }
 
 .hero__title-sm {
-  font-family: var(--serif);
-  font-style: italic;
-  text-transform: none;
-  font-size: clamp(26px, 2.8vw, 44px);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: 1.15;
+  font-size: clamp(22px, 2.8vw, 44px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: rgba(250, 248, 244, 0.92);
-  margin-bottom: 0.22em;
+  margin-bottom: 0.3em;
 }
 
 .hero__title-lg {
-  font-family: var(--luxury);
-  font-weight: 500;
-  font-size: clamp(26px, 7.6vw, 134px);
-  letter-spacing: 0.03em;
+  font-size: clamp(56px, 9.6vw, 150px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
   white-space: nowrap;
-  /* champagne, catching the light like the gilt in the logo */
-  color: #f3e7cf;
-  background: linear-gradient(100deg, #faf0da 0%, #e7d1a5 48%, #c9ad79 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* solid champagne */
+  color: #e9d6b0;
   padding-bottom: 0.04em;
-  padding-right: 0.04em;
 }
 
 .hero__copy {
@@ -2138,11 +2129,12 @@ button:hover > .arrow {
 
 /* -------------------------------- Preloader -------------------------------- */
 /*
-  Timeline (~5.1s), plain navy:
-  0.15–2.15  towers sketched in white pen, stroke by stroke
-  2.25       gold mark fills in, sketch fades back
-  2.55–3.6   BLUEPRINT · REALTY · X write in letter by letter
-  4.3        screen wipes upward to reveal the site
+  Timeline (~5.1s), plain navy. Every layer is the real logo file, so the
+  final frame is the logo exactly.
+  0.15 to 2.15  towers sketched in white pen, stroke by stroke
+  2.2           gold towers fill in, sketch fades back
+  2.5 to 3.7    BLUEPRINT, REALTY, X appear letter by letter
+  4.3           screen wipes upward to reveal the site
 */
 .intro-seen .preloader {
   display: none;
@@ -2158,33 +2150,34 @@ button:hover > .arrow {
   animation: pl-exit 0.8s cubic-bezier(0.76, 0, 0.24, 1) 4.3s forwards;
 }
 
-.preloader__lockup {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2.2vw, 26px);
-  /* the whole lockup sits centred, slightly larger while sketching */
+/* box with the logo's own proportions (1240 × 339) */
+.preloader__logo {
+  position: relative;
+  width: min(640px, 84vw);
+  aspect-ratio: 1240 / 339;
   transform: scale(1.04);
   animation: pl-settle 1.2s var(--ease) 2.2s forwards;
 }
 
-.preloader__mark {
-  position: relative;
-  flex: none;
-  width: clamp(86px, 11vw, 132px);
-  aspect-ratio: 207 / 337;
-}
-
-.preloader__sketch,
-.preloader__gold {
+.preloader__gold,
+.preloader__letter {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.preloader__gold {
+  opacity: 0;
+  animation: pl-fade-in 0.8s ease 2.2s forwards;
 }
 
 .preloader__sketch {
+  position: absolute;
   overflow: visible;
-  animation: pl-sketch-out 0.7s ease 2.35s forwards;
+  animation: pl-fade-out 0.7s ease 2.35s forwards;
 }
 
 .preloader__sketch path {
@@ -2199,61 +2192,11 @@ button:hover > .arrow {
   animation-fill-mode: forwards;
 }
 
-.preloader__gold {
+.preloader__letter {
   opacity: 0;
-  animation: pl-gold 0.8s ease 2.2s forwards;
-}
-
-/* wordmark, set in sculpted engraved serif capitals for quiet luxury */
-.preloader__word {
-  display: grid;
-  grid-template-columns: auto auto;
-  grid-template-rows: auto auto;
-  align-items: center;
-  column-gap: clamp(10px, 1.4vw, 18px);
-  color: #e2c58f;
-}
-
-.preloader__line1 {
-  grid-column: 1;
-  grid-row: 1;
-  font-family: var(--luxury);
-  font-weight: 500;
-  font-size: clamp(26px, 4vw, 54px);
-  line-height: 1.05;
-  letter-spacing: 0.14em;
-}
-
-.preloader__line2 {
-  grid-column: 1;
-  grid-row: 2;
-  font-family: var(--luxury);
-  font-weight: 400;
-  font-size: clamp(16px, 2.2vw, 30px);
-  line-height: 1.2;
-  letter-spacing: 0.56em;
-  margin-top: 6px;
-}
-
-.preloader__x {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  font-family: var(--luxury);
-  font-weight: 500;
-  font-size: clamp(72px, 10.8vw, 140px);
-  line-height: 0.84;
-}
-
-.pl-letter {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.25em);
-  filter: blur(6px);
-  background: linear-gradient(165deg, #fff0cf 0%, #e5c98f 42%, #b99355 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: pl-letter 0.65s var(--ease) forwards;
+  transform: translateY(2.5%);
+  filter: blur(5px);
+  animation: pl-letter 0.6s var(--ease) forwards;
 }
 
 @keyframes pl-draw {
@@ -2262,15 +2205,15 @@ button:hover > .arrow {
   }
 }
 
-@keyframes pl-sketch-out {
+@keyframes pl-fade-in {
   to {
-    opacity: 0;
+    opacity: 1;
   }
 }
 
-@keyframes pl-gold {
+@keyframes pl-fade-out {
   to {
-    opacity: 1;
+    opacity: 0;
   }
 }
 
@@ -4287,6 +4230,12 @@ html:not(.is-revealing):not(.is-loaded) .hero__title-lg {
   /* section heads: heading full width, "All …" moves to the end as a button */
   .section-head {
     display: block;
+    text-align: center; /* headings centred on phones */
+  }
+  .section-head .heading-sans,
+  .section-head .display {
+    margin-left: auto;
+    margin-right: auto;
   }
   .section-head__aside {
     display: none;
@@ -4380,3 +4329,285 @@ html:not(.is-revealing):not(.is-loaded) .hero__title-lg {
   }
 }
 
+/* ==========================================================================
+   Hero: full-bleed dark aerial photo, headline centred
+   ========================================================================== */
+.hero {
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__content {
+  padding-top: 96px;
+  padding-bottom: 40px;
+}
+
+.hero__copy {
+  text-align: center;
+  /* sits a little below centre */
+  transform: translateY(4vh);
+}
+
+.hero__title-lg {
+  /* gradient text needs its own box to centre cleanly */
+  display: inline-block !important;
+}
+
+/* light wash: the skyline shows through; deeper only at the edges and bottom */
+.hero::after {
+  background:
+    radial-gradient(ellipse at center, rgba(10, 25, 48, 0.12) 0%, rgba(10, 25, 48, 0.42) 75%),
+    linear-gradient(180deg, rgba(10, 25, 48, 0.45) 0%, rgba(10, 25, 48, 0.05) 30%, rgba(10, 25, 48, 0.2) 70%, var(--navy) 100%);
+}
+
+/* the statement */
+.hero__title-sm {
+  font-size: clamp(18px, 2.2vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  margin-bottom: 0.5em;
+  padding-left: 0.32em; /* balances the trailing letter-spacing so it centres */
+}
+
+.hero__title-lg {
+  font-size: clamp(60px, 10.8vw, 184px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    align-items: center;
+  }
+  .hero__content,
+  .page-hero__content.hero__content {
+    padding-top: 80px;
+    padding-bottom: 40px;
+  }
+  .hero::after {
+    background:
+      radial-gradient(ellipse at center, rgba(10, 25, 48, 0.15) 0%, rgba(10, 25, 48, 0.45) 80%),
+      linear-gradient(180deg, rgba(10, 25, 48, 0.45) 0%, rgba(10, 25, 48, 0.1) 40%, var(--navy) 100%);
+  }
+  .hero__title-sm {
+    font-size: 3.9vw;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+  }
+  .hero__title-lg {
+    font-size: 11.4vw;
+  }
+}
+
+/* homepage intro statement (over the tower photo): smaller than other statements */
+.intro-band .statement {
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.35;
+  max-width: 30em;
+}
+
+@media (max-width: 760px) {
+  .intro-band .statement {
+    font-size: 19px;
+  }
+}
+
+/* "New addresses" heading on the homepage: larger than other section headings */
+.heading-sans--feature {
+  font-size: clamp(44px, 6vw, 96px) !important;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .heading-sans--feature {
+    font-size: 9.6vw !important; /* NEW ADDRESSES stays on one line */
+    white-space: nowrap;
+  }
+}
+
+/* Blueprint Circle: one centred column, simpler */
+.circle__grid {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 36px;
+  text-align: center;
+}
+
+.circle__copy {
+  max-width: 640px;
+}
+
+.circle__copy .lede {
+  margin: 18px auto 0;
+  max-width: 28em;
+}
+
+.circle__card {
+  width: 100%;
+  max-width: 600px;
+  text-align: left;
+}
+
+.circle__card .picker__label {
+  text-align: center;
+}
+
+/* neighbourhood buttons: an even grid spanning the same width as the fields below */
+.circle__card .picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.circle__card .picker .chip {
+  width: 100%;
+  padding-left: 6px;
+  padding-right: 6px;
+  text-align: center;
+}
+
+.circle__card .form__foot {
+  justify-content: center;
+}
+
+.circle__card .form__foot .btn {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .circle__grid {
+    gap: 28px;
+  }
+  .circle__copy .lede {
+    font-size: 17px;
+  }
+  .circle__card {
+    padding: 24px 18px;
+  }
+}
+
+/* Homepage FAQ: one centred column */
+.faq-center {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.faq-center__head {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.faq-center__ask {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+
+.faq-center__ask .link-line {
+  margin-left: 8px;
+  vertical-align: baseline;
+}
+
+.faq-center__list {
+  width: 100%;
+  max-width: 820px;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .faq-center {
+    gap: 28px;
+  }
+  .faq-center__ask {
+    font-size: 17px;
+  }
+}
+
+/* "Know your neighbourhood" heading on the homepage: bigger and bolder */
+.heading-sans--statement {
+  font-size: clamp(40px, 4.8vw, 76px) !important;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 760px) {
+  .heading-sans--statement {
+    font-size: 9vw !important;
+  }
+}
+
+
+/* homepage enquiry: centred single column */
+.cta-band--centered {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 48px;
+}
+.cta-band--centered .cta-band__copy,
+.cta-band--centered .cta-band__form {
+  width: 100%;
+  max-width: 760px;
+}
+.cta-band--centered .cta-band__form {
+  text-align: left;
+}
+.cta-band--centered .cta-band__contact {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 22px clamp(40px, 6vw, 96px);
+}
+@media (max-width: 760px) {
+  .cta-band--centered { gap: 32px; }
+  .cta-band--centered .cta-band__contact { grid-template-columns: 1fr; }
+}
+.cta-band--centered .form__foot {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* second page: taller image so the parallax drift never shows an edge */
+.intro-band__parallax {
+  inset: -28% 0;
+}
+
+/* second page: the photo stays pinned while the section scrolls over it (window parallax).
+   clip-path keeps the fixed image inside this section only; works on phones too. */
+.intro-band {
+  clip-path: inset(0);
+}
+.intro-band__media {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+}
+
+/* homepage: tighter joins between the Circle, FAQ and neighbourhoods */
+.circle:has(+ .section .faq-center) {
+  padding-bottom: clamp(56px, 6vw, 96px);
+}
+.section:has(> .faq-center) {
+  padding-top: clamp(56px, 6vw, 96px);
+  padding-bottom: clamp(56px, 6vw, 96px);
+}
+.home-locations {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+@media (max-width: 760px) {
+  .section:has(> .faq-center),
+  .home-locations {
+    padding-top: 48px;
+  }
+  .circle:has(+ .section .faq-center),
+  .section:has(> .faq-center) {
+    padding-bottom: 48px;
+  }
+}

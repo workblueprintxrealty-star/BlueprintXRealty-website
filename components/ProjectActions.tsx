@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { whatsappLink } from "@/lib/site";
 import BrochureModal from "./BrochureModal";
-import { Arrow } from "./Icons";
 import QuoteModal from "./QuoteModal";
 import ShortlistButton from "./ShortlistButton";
 import VisitModal, { upcomingDays, type Day } from "./VisitModal";
@@ -29,7 +28,7 @@ export default function ProjectActions({
     <>
       <div className="hero__ctas project-actions">
         <button type="button" className="btn btn--solid-light" onClick={() => setModal("brochure")}>
-          Download brochure <Arrow />
+          Download brochure
         </button>
         <button
           type="button"

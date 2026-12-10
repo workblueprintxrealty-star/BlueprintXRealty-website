@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { whatsappLink } from "@/lib/site";
 import BrochureModal from "./BrochureModal";
-import { Arrow } from "./Icons";
 import Modal from "./Modal";
 import ProductGallery from "./ProductGallery";
 import QuoteModal from "./QuoteModal";
@@ -128,7 +127,7 @@ export default function ProjectQuickView({
                   setSubModal("visit");
                 }}
               >
-                Book a visit <Arrow />
+                Book a visit
               </button>
               <button
                 type="button"
@@ -166,7 +165,7 @@ export default function ProjectQuickView({
                 WhatsApp
               </a>
               <Link href={`/projects/${project.slug}`} className="qv__full-link" onClick={() => setOpen(false)}>
-                Full residence page <Arrow />
+                Full residence page
               </Link>
             </div>
           </div>

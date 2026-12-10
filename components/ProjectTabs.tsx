@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import BrochureModal from "./BrochureModal";
-import { Arrow } from "./Icons";
 
 type Props = {
   projectName: string;
@@ -96,7 +95,7 @@ export default function ProjectTabs({ projectName, address, bhk, carpet, ameniti
                   <h3>{n} BHK</h3>
                   <p>Indicative layout. Carpet areas across the project range {carpet}.</p>
                   <button type="button" className="link-line" onClick={() => setBrochure(true)}>
-                    Request floor plan <Arrow />
+                    Request floor plan
                   </button>
                 </div>
               </article>

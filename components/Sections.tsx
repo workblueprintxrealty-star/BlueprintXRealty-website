@@ -2,7 +2,6 @@ import Link from "next/link";
 import { faqs as defaultFaqs, locations } from "@/lib/data";
 import { site } from "@/lib/site";
 import EnquiryForm from "./EnquiryForm";
-import { Arrow } from "./Icons";
 import JsonLd, { faqLd } from "./JsonLd";
 import Reveal from "./Reveal";
 
@@ -17,7 +16,9 @@ export function CtaBand({
   project,
   interest,
   submitLabel,
+  centered = false,
 }: {
+  centered?: boolean;
   title?: React.ReactNode;
   text?: string;
   project?: string;
@@ -26,7 +27,7 @@ export function CtaBand({
 }) {
   return (
     <section className="section section--navy" id="enquire">
-      <div className="container cta-band cta-band--form-left">
+      <div className={`container cta-band ${centered ? "cta-band--centered" : "cta-band--form-left"}`}>
         <Reveal className="cta-band__copy">
           <p className="eyebrow">Enquire</p>
           <h2 className="display display-l">{title}</h2>
@@ -68,14 +69,43 @@ export function Faq({
   items = defaultFaqs,
   title = <>Questions,<br /><em>answered.</em></>,
   reverse,
+  centered,
   className = "",
 }: {
   items?: { q: string; a: string }[];
   title?: React.ReactNode;
   /** Questions on the left, heading on the right. */
   reverse?: boolean;
+  /** One centred column, no label, "Anything else? Ask us" on one line (homepage). */
+  centered?: boolean;
   className?: string;
 }) {
+  if (centered) {
+    return (
+      <section className={`section ${className}`}>
+        <div className="container faq-center">
+          <Reveal className="faq-center__head">
+            <h2 className="display faq__title">{title}</h2>
+            <p className="faq-center__ask">
+              Anything else?{" "}
+              <Link href="/contact" className="link-line">
+                Ask us
+              </Link>
+            </p>
+          </Reveal>
+          <Reveal className="faq__list faq-center__list" delay={0.1}>
+            {items.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </Reveal>
+        </div>
+        <JsonLd data={faqLd(items)} />
+      </section>
+    );
+  }
   return (
     <section className={`section ${className}`}>
       <div className={`container faq${reverse ? " faq--reverse" : ""}`}>
@@ -86,7 +116,7 @@ export function Faq({
             Anything else?
           </p>
           <Link href="/contact" className="link-line" style={{ marginTop: 14 }}>
-            Ask us <Arrow />
+            Ask us
           </Link>
         </Reveal>
         <Reveal className="faq__list" delay={0.1}>

@@ -7,7 +7,6 @@ import type { Project } from "@/lib/data";
 import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
 import { clearShortlist, removeFromShortlist, useShortlist } from "@/lib/shortlist";
 import { whatsappLink } from "@/lib/site";
-import { Arrow } from "./Icons";
 import LeadFields from "./LeadFields";
 
 type Row = { label: string; value: (p: Project) => string };
@@ -59,7 +58,7 @@ export default function ShortlistView({
         <h2 className="display display-m">Your shortlist is empty</h2>
         <p className="lede">Tap the heart on any residence to save it here and compare up to four side by side.</p>
         <Link href="/projects" className="btn btn--solid">
-          Browse residences <Arrow />
+          Browse residences
         </Link>
       </div>
     );
@@ -134,7 +133,7 @@ export default function ShortlistView({
               An advisor will call you about {names}.
             </p>
             <a className="btn btn--solid" href={whatsappLink(`Hello, my shortlist: ${names}.`)} target="_blank" rel="noopener noreferrer">
-              Also send on WhatsApp <Arrow />
+              Also send on WhatsApp
             </a>
           </div>
         ) : (
@@ -142,7 +141,7 @@ export default function ShortlistView({
             <LeadFields errors={errors} />
             <div className="form__foot">
               <button type="submit" className="btn btn--solid" disabled={state === "sending"}>
-                {state === "sending" ? "Sending…" : "Send shortlist"} <Arrow />
+                {state === "sending" ? "Sending…" : "Send shortlist"}
               </button>
             </div>
           </form>

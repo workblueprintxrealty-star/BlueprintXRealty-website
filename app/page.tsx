@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import DeveloperMarquee from "@/components/DeveloperMarquee";
-import { Arrow } from "@/components/Icons";
 import LaunchCircle from "@/components/LaunchCircle";
 import ListingCard from "@/components/ListingCard";
 import ProjectCard from "@/components/ProjectCard";
@@ -23,12 +22,12 @@ export default async function Home() {
       <section className="hero">
         <Parallax className="hero__media">
           <Image
-            src="/hero/south-mumbai-dusk.jpg"
-            alt="Aerial dusk view of South Mumbai twin luxury towers overlooking Malabar Hill, Marine Drive, and the Arabian Sea"
+            src="https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg"
+            alt="Aerial view of South Bombay towers lit up at night"
             fill
             preload
             sizes="100vw"
-            quality={100}
+            quality={85}
           />
           {heroVideo && (
             // Drop public/video/hero.mp4 in to replace the still with a muted, looping film.
@@ -43,14 +42,6 @@ export default async function Home() {
               <span className="hero__title-sm">The finest addresses of</span>
               <span className="hero__title-lg">South Bombay</span>
             </h1>
-            <div className="hero__ctas">
-              <Link href="/projects" className="btn btn--solid-light">
-                View residences <Arrow />
-              </Link>
-              <Link href="/contact" className="btn btn--light">
-                Book a consultation
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -65,11 +56,6 @@ export default async function Home() {
             <Reveal as="p" className="statement">
               A South Bombay advisory for the city&apos;s finest new residences, guided with{" "}
               <em>clarity and discretion.</em>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Link href="/about" className="link-line">
-                About Blueprint X <Arrow />
-              </Link>
             </Reveal>
           </div>
 
@@ -92,14 +78,13 @@ export default async function Home() {
         <div className="container">
           <div className="section-head">
             <Reveal>
-              <p className="eyebrow">Featured residences</p>
-              <h2 className="heading-sans">
-                A curated selection of <em>new addresses</em>
+              <h2 className="heading-sans heading-sans--feature">
+                New <em>addresses</em>
               </h2>
             </Reveal>
             <Reveal className="section-head__aside" delay={0.1}>
               <Link href="/projects" className="link-line">
-                All projects <Arrow />
+                All projects
               </Link>
             </Reveal>
           </div>
@@ -113,7 +98,7 @@ export default async function Home() {
           </div>
           <div className="section-more">
             <Link href="/projects" className="btn">
-              All projects <Arrow />
+              All projects
             </Link>
           </div>
         </div>
@@ -132,8 +117,6 @@ export default async function Home() {
         <DeveloperMarquee />
       </section>
 
-      <LaunchCircle neighbourhoods={locations.map((l) => l.name)} />
-
       {/* -------------------------------------------- Resale & rentals */}
       <section className="section section--white">
         <div className="container">
@@ -148,7 +131,7 @@ export default async function Home() {
             </Reveal>
             <Reveal className="section-head__aside" delay={0.1}>
               <Link href="/resale-rentals" className="link-line">
-                All homes <Arrow />
+                All homes
               </Link>
             </Reveal>
           </div>
@@ -161,29 +144,29 @@ export default async function Home() {
           </div>
           <div className="section-more">
             <Link href="/resale-rentals" className="btn">
-              All homes <Arrow />
+              All homes
             </Link>
           </div>
         </div>
       </section>
 
-      <Faq items={faqs.slice(0, 3)} reverse />
+      <LaunchCircle neighbourhoods={locations.map((l) => l.name)} />
+
+      <Faq items={faqs.slice(0, 3)} centered />
 
       {/* ------------------------------------------------------- Locations */}
-      <section className="section section--white">
+      <section className="section section--white home-locations">
         <div className="container">
           <div className="section-head">
             <Reveal>
               <p className="eyebrow">Neighbourhoods</p>
-              <h2 className="heading-sans">
-                Know the city,
-                <br />
-                <em>street by street</em>
+              <h2 className="heading-sans heading-sans--statement">
+                Know your <em>neighbourhood</em>
               </h2>
             </Reveal>
             <Reveal className="section-head__aside" delay={0.1}>
               <Link href="/locations" className="link-line">
-                All neighbourhoods <Arrow />
+                All neighbourhoods
               </Link>
             </Reveal>
           </div>
@@ -202,7 +185,7 @@ export default async function Home() {
           </div>
           <div className="section-more">
             <Link href="/locations" className="btn">
-              All neighbourhoods <Arrow />
+              All neighbourhoods
             </Link>
           </div>
         </div>
@@ -210,7 +193,7 @@ export default async function Home() {
 
       <Marquee />
 
-      <CtaBand />
+      <CtaBand centered />
     </>
   );
 }

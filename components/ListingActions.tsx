@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { whatsappLink } from "@/lib/site";
-import { Arrow } from "./Icons";
 import QuoteModal from "./QuoteModal";
 import VisitModal, { upcomingDays, type Day } from "./VisitModal";
 
@@ -32,7 +31,7 @@ export default function ListingActions({
             setModal("visit");
           }}
         >
-          Book a visit <Arrow />
+          Book a visit
         </button>
         <button type="button" className="btn btn--light" onClick={() => setModal("quote")}>
           Ask for quote

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
 import Gallery from "@/components/Gallery";
-import { Arrow } from "@/components/Icons";
 import JsonLd, { projectLd } from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import ProjectActions from "@/components/ProjectActions";
@@ -160,7 +159,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <div className="section-head__aside">
               <Link href="/projects" className="link-line">
-                All projects <Arrow />
+                All projects
               </Link>
             </div>
           </div>
@@ -171,7 +170,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <div className="section-more">
             <Link href="/projects" className="btn">
-              All projects <Arrow />
+              All projects
             </Link>
           </div>
         </div>

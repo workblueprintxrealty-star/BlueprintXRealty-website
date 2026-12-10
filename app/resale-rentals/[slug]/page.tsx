@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
 import Gallery from "@/components/Gallery";
-import { Arrow } from "@/components/Icons";
 import JsonLd, { abs } from "@/components/JsonLd";
 import ListingActions from "@/components/ListingActions";
 import ListingCard from "@/components/ListingCard";
@@ -147,7 +146,7 @@ export default async function ListingPage({ params }: Props) {
             </div>
             <div className="section-head__aside">
               <Link href="/resale-rentals" className="link-line">
-                All homes <Arrow />
+                All homes
               </Link>
             </div>
           </div>
@@ -158,7 +157,7 @@ export default async function ListingPage({ params }: Props) {
           </div>
           <div className="section-more">
             <Link href="/resale-rentals" className="btn">
-              All homes <Arrow />
+              All homes
             </Link>
           </div>
         </div>

@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
 import { whatsappLink } from "@/lib/site";
-import { Arrow } from "./Icons";
 import LeadFields from "./LeadFields";
 import Modal from "./Modal";
 
@@ -84,7 +83,7 @@ export default function VisitModal({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Confirm on WhatsApp <Arrow />
+            Confirm on WhatsApp
           </a>
         </div>
       ) : (
@@ -127,7 +126,7 @@ export default function VisitModal({
             <LeadFields errors={errors} email={false} />
             <div className="form__foot">
               <button type="submit" className="btn btn--solid" disabled={state === "sending"}>
-                {state === "sending" ? "Sending…" : "Request visit"} <Arrow />
+                {state === "sending" ? "Sending…" : "Request visit"}
               </button>
             </div>
           </form>

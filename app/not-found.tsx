@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Arrow } from "@/components/Icons";
 
 export default function NotFound() {
   return (
@@ -13,7 +12,7 @@ export default function NotFound() {
           The page you are looking for may have moved. Our residences are just a click away.
         </p>
         <Link href="/projects" className="btn btn--accent">
-          View residences <Arrow />
+          View residences
         </Link>
       </div>
     </section>

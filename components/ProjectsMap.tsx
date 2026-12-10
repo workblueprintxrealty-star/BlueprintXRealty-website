@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import type { Project } from "@/lib/data";
+import { sized } from "@/lib/site";
 
 type Pin = { project: Project; pos: [number, number]; area: string };
 
@@ -49,13 +50,13 @@ export default function ProjectsMap({ pins }: { pins: Pin[] }) {
             <Popup className="map-popup" closeButton={false}>
               <Link href={`/projects/${p.slug}`} className="map-popup__card">
                 {/* eslint-disable-next-line @next/next/no-img-element -- Leaflet popups render outside React's image pipeline */}
-                <img src={`${p.image}&w=480`} alt={p.name} />
+                <img src={sized(p.image, 480)} alt={p.name} />
                 <span className="map-popup__body">
                   <strong>{p.name}</strong>
                   <span>
                     {area} · {p.configurations.replace(" Residences", "")}
                   </span>
-                  <em>View residence →</em>
+                  <em>View residence</em>
                 </span>
               </Link>
             </Popup>

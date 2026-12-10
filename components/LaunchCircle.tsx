@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
-import { Arrow } from "./Icons";
 import LeadFields from "./LeadFields";
 import Reveal from "./Reveal";
 
@@ -80,7 +79,7 @@ export default function LaunchCircle({
               <LeadFields errors={errors} email={false} />
               <div className="form__foot">
                 <button type="submit" className="btn btn--solid" disabled={state === "sending"}>
-                  {state === "sending" ? "Joining…" : "Join the Circle"} <Arrow />
+                  {state === "sending" ? "Joining…" : "Join the Circle"}
                 </button>
               </div>
             </form>

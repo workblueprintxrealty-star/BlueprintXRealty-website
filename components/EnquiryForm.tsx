@@ -2,7 +2,6 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
-import { Arrow } from "./Icons";
 
 type Props = {
   /** Pre-selects the project the visitor is enquiring about. */
@@ -81,7 +80,7 @@ export default function EnquiryForm({ project, dark, compact, submitLabel = "Req
       )}
       <div className="form__foot">
         <button type="submit" className={`btn ${dark ? "btn--accent" : ""}`} disabled={state === "sending"}>
-          {state === "sending" ? "Sending…" : submitLabel} <Arrow />
+          {state === "sending" ? "Sending…" : submitLabel}
         </button>
         {!compact && <p className="form__note">We respect your privacy. Your details are shared only with your advisor.</p>}
       </div>

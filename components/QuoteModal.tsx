@@ -4,7 +4,6 @@ import { useId, useState, type FormEvent } from "react";
 import { bhkTypes } from "@/lib/data";
 import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
 import { whatsappLink } from "@/lib/site";
-import { Arrow } from "./Icons";
 import LeadFields from "./LeadFields";
 import Modal from "./Modal";
 
@@ -64,7 +63,7 @@ export default function QuoteModal({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Get quote on WhatsApp <Arrow />
+            Get quote on WhatsApp
           </a>
         </div>
       ) : (
@@ -104,7 +103,7 @@ export default function QuoteModal({
             </div>
             <div className="form__foot">
               <button type="submit" className="btn btn--solid" disabled={state === "sending"}>
-                {state === "sending" ? "Sending…" : "Request quote"} <Arrow />
+                {state === "sending" ? "Sending…" : "Request quote"}
               </button>
             </div>
           </form>

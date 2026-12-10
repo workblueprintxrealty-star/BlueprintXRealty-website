@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "./Icons";
 import Reveal from "./Reveal";
 
 export type AltRow = {
@@ -35,7 +34,7 @@ export default function AltRows({ rows, dark }: { rows: AltRow[]; dark?: boolean
             )}
             {r.link && (
               <Link href={r.link.href} className="link-line">
-                {r.link.label} <Arrow />
+                {r.link.label}
               </Link>
             )}
           </Reveal>
