@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import ShortlistLink from "./ShortlistLink";
 
 export default function Header() {
@@ -72,6 +72,11 @@ export default function Header() {
         <div className="mobile-menu__foot">
           <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phoneDisplay}</a>
           <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <div className="mobile-menu__social">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
         </div>
       </div>
     </>

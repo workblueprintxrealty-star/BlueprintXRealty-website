@@ -44,6 +44,11 @@ export default function ContactPage() {
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Message an advisor</a>
               </div>
               <div>
+                <span className="meta" style={{ color: "var(--accent-ink)" }}>Follow</span>
+                <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+              </div>
+              <div>
                 <span className="meta" style={{ color: "var(--accent-ink)" }}>Visit</span>
                 <address style={{ fontStyle: "normal" }} className="muted">
                   {a.line1}

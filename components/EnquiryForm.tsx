@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
 
 type Props = {
@@ -82,7 +83,9 @@ export default function EnquiryForm({ project, dark, compact, submitLabel = "Req
         <button type="submit" className={`btn ${dark ? "btn--accent" : ""}`} disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : submitLabel}
         </button>
-        {!compact && <p className="form__note">We respect your privacy. Your details are shared only with your advisor.</p>}
+        {!compact && <p className="form__note">
+            By submitting, you agree to our <Link href="/privacy-policy">Privacy Policy</Link>. Your details are shared only with your advisor.
+          </p>}
       </div>
     </form>
   );

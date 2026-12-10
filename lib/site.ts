@@ -9,8 +9,8 @@ import sitePhotos from "./site-photos.json";
 export const site = {
   name: "Blueprint X Realty",
   shortName: "Blueprint X",
-  // PLACEHOLDER: set the real production domain (or NEXT_PUBLIC_SITE_URL).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.blueprintxrealty.com",
+  // Production domain (override with NEXT_PUBLIC_SITE_URL).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://blueprintxrealty.in",
   /**
    * Search engines are blocked until this is "true" in the hosting env vars,
    * so placeholder content is never indexed. Flip it on at launch.
@@ -20,12 +20,14 @@ export const site = {
   description:
     "Blueprint X Realty is a South Bombay real estate advisory specialising in primary residences from India's leading developers, with resale and rental mandates across Mumbai and Navi Mumbai.",
 
+  /** MahaRERA agent registration number. */
+  rera: "A011182605264",
+
   contact: {
-    // PLACEHOLDER: replace with the client's number before launch.
-    phoneDisplay: "+91 90000 00000",
-    phoneHref: "+919000000000",
-    whatsapp: "919000000000",
-    email: "synex.st@gmail.com",
+    phoneDisplay: "+91 82912 89758",
+    phoneHref: "+918291289758",
+    whatsapp: "918291289758",
+    email: "work.blueprintxrealty@gmail.com",
     // PLACEHOLDER address.
     address: {
       line1: "Office address to be confirmed",
@@ -39,9 +41,8 @@ export const site = {
   },
 
   social: {
-    instagram: "https://instagram.com/",
-    linkedin: "https://linkedin.com/",
-    youtube: "https://youtube.com/",
+    instagram: "https://www.instagram.com/blueprintxrealty/",
+    facebook: "https://www.facebook.com/profile.php?id=61594026344685",
   },
 
   // PLACEHOLDER figures.

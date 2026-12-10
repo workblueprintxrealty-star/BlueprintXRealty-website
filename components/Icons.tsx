@@ -13,3 +13,21 @@ export function WhatsAppIcon() {
     </svg>
   );
 }
+
+export function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 21.95V14.2h2.6l.4-3.03h-3V9.24c0-.88.25-1.47 1.5-1.47h1.6V5.06a21.4 21.4 0 0 0-2.33-.12c-2.3 0-3.88 1.4-3.88 3.98v2.25H7.8v3.03h2.6v7.75A10 10 0 1 1 13.5 21.95Z" />
+    </svg>
+  );
+}

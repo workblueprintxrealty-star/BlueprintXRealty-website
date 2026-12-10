@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { faqs as defaultFaqs, locations } from "@/lib/data";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import EnquiryForm from "./EnquiryForm";
 import JsonLd, { faqLd } from "./JsonLd";
 import Reveal from "./Reveal";
@@ -40,6 +40,10 @@ export function CtaBand({
             <div>
               <span className="meta">Write</span>
               <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            </div>
+            <div>
+              <span className="meta">WhatsApp</span>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Message us</a>
             </div>
           </div>
         </Reveal>

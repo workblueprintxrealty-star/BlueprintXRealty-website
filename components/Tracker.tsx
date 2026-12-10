@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { getConsent } from "@/lib/consent";
 import { useEffect } from "react";
 
 /**
@@ -53,6 +54,7 @@ function sessionSource() {
 }
 
 function send(payload: Record<string, unknown>) {
+  if (getConsent() === "declined") return; // visitor turned analytics off
   const body = JSON.stringify(payload);
   if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([body], { type: "application/json" }));
   else fetch("/api/track", { method: "POST", body, keepalive: true, headers: { "content-type": "application/json" } });

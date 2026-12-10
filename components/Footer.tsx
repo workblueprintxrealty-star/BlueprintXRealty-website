@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
+import { legalLinks } from "./LegalPage";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
 
 export default function Footer() {
   return (
@@ -39,10 +41,16 @@ export default function Footer() {
                 {site.contact.address.locality}, {site.contact.address.city}
               </li>
               <li style={{ color: "rgba(245,241,234,.8)" }}>{site.contact.hours}</li>
-              <li style={{ marginTop: 12 }}>
-                <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-                {"  ·  "}
-                <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <li className="footer__social">
+                <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <InstagramIcon />
+                </a>
+                <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <FacebookIcon />
+                </a>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                  <WhatsAppIcon />
+                </a>
               </li>
             </ul>
           </div>
@@ -50,12 +58,17 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <span>
-            © {process.env.BUILD_YEAR} {site.name}. MahaRERA Agent Reg. No. A519000XXXXX
+            © {process.env.BUILD_YEAR} {site.name}. MahaRERA Agent Reg. No. {site.rera}
           </span>
           <nav aria-label="Footer">
             <Link href="/about">About</Link>
             <Link href="/resale-rentals">Resale &amp; Rentals</Link>
             <Link href="/contact">Contact</Link>
+            {legalLinks.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
           </nav>
         </div>
       </div>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
+import CookieBanner from "@/components/CookieBanner";
 import Header from "@/components/Header";
 import { WhatsAppIcon } from "@/components/Icons";
 import JsonLd, { organizationLd } from "@/components/JsonLd";
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <PublicOnly>
             <Footer />
+            <CookieBanner />
             <a className="wa-float" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
               <WhatsAppIcon />
             </a>

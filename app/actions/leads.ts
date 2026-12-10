@@ -1,6 +1,8 @@
 "use server";
 
+import { after } from "next/server";
 import { publicClient } from "@/lib/supabase/public";
+import { notifyNewLead } from "@/lib/notify";
 
 const SOURCES = ["enquiry", "brochure", "site-visit", "quote", "shortlist", "listing", "launch-circle"] as const;
 type Source = (typeof SOURCES)[number];
@@ -23,14 +25,7 @@ export async function saveLead(source: string, data: Record<string, string>): Pr
     if (!(MAIN as readonly string[]).includes(k) && typeof v === "string" && v) details[k.slice(0, 40)] = v.slice(0, 500);
   }
 
-  const db = publicClient();
-  if (!db) {
-    // Supabase not configured yet: keep the site working, just log it.
-    console.info("[lead]", source, { name, phone, ...details });
-    return { ok: true };
-  }
-
-  const { error } = await db.from("leads").insert({
+  const lead = {
     source,
     name,
     phone,
@@ -39,7 +34,18 @@ export async function saveLead(source: string, data: Record<string, string>): Pr
     message: clip(data.message, 2000) || null,
     page: clip(data.page, 300) || null,
     details,
-  });
+  };
+  // email the team after the response is sent, so the visitor never waits on it
+  after(() => notifyNewLead(lead));
+
+  const db = publicClient();
+  if (!db) {
+    // Supabase not configured yet: keep the site working, just log it.
+    console.info("[lead]", source, { name, phone, ...details });
+    return { ok: true };
+  }
+
+  const { error } = await db.from("leads").insert(lead);
   if (error) console.error("[lead] insert failed:", error.message);
   return { ok: !error };
 }

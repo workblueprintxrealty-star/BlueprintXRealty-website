@@ -63,7 +63,7 @@ Supabase stores properties, leads and analytics; ImageKit stores the photos (onl
 
 | Name | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public URL, used for canonical links, sitemap and structured data, e.g. `https://www.blueprintxrealty.com` |
+| `NEXT_PUBLIC_SITE_URL` | Public URL, used for canonical links, sitemap and structured data, e.g. `https://blueprintxrealty.in` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` only at launch. Until then the site tells search engines not to index it. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project URL and anon (publishable) key |
 | `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT`, `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY` | ImageKit endpoint and public key |

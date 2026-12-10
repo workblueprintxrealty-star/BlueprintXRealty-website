@@ -6,7 +6,7 @@ import { getCatalog } from "@/lib/content";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { projects, listings } = await getCatalog();
   const u = (path: string) => new URL(path, site.url).toString();
-  const pages = ["", "/projects", "/developers", "/locations", "/resale-rentals", "/sell", "/about", "/contact"];
+  const pages = ["", "/projects", "/developers", "/locations", "/resale-rentals", "/sell", "/about", "/contact", "/privacy-policy", "/terms", "/cookie-policy", "/disclaimer"];
 
   return [
     ...pages.map((p) => ({ url: u(p || "/"), changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.8 })),
