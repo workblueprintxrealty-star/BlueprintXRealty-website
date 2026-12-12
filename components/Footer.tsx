@@ -71,6 +71,15 @@ export default function Footer() {
             ))}
           </nav>
         </div>
+        <div className="footer__credit">
+          {site.credit.url ? (
+            <a href={site.credit.url} target="_blank" rel="noopener">
+              {site.credit.label}
+            </a>
+          ) : (
+            <span>{site.credit.label}</span>
+          )}
+        </div>
       </div>
     </footer>
   );

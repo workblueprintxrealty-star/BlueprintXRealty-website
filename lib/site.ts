@@ -20,6 +20,9 @@ export const site = {
   description:
     "Blueprint X Realty is a South Bombay real estate advisory specialising in primary residences from India's leading developers, with resale and rental mandates across Mumbai and Navi Mumbai.",
 
+  /** Footer credit, bottom right. Leave url empty to show it as plain text. */
+  credit: { label: "Developed by Synex AI", url: "https://www.synexai.in/" },
+
   /** MahaRERA agent registration number. */
   rera: "A011182605264",
 

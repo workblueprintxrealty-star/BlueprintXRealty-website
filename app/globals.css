@@ -4847,3 +4847,22 @@ html:not(.is-revealing):not(.is-loaded) .hero__title-lg {
   max-width: 780px;
   margin-inline: auto;
 }
+
+/* footer credit, bottom right */
+.footer__credit {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(245, 241, 234, 0.55);
+}
+.footer__credit a:hover {
+  color: #e9d6b0;
+}
+@media (min-width: 761px) {
+  .footer__credit { padding-right: 72px; }
+}
+@media (max-width: 760px) {
+  .footer__credit { justify-content: flex-start; padding-bottom: 64px; }
+}
