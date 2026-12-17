@@ -112,7 +112,9 @@ export default async function ProjectPage({ params }: Props) {
             </Reveal>
 
             <p className="muted" style={{ marginTop: 56, fontSize: 13 }}>
-              MahaRERA Reg. No. {p.rera} · <Link href={`/locations/${loc.slug}`}>{loc.name}</Link> · Images are representative.
+              {/* shown only once a real number is entered in admin (placeholders contain XXX) */}
+              {p.rera && !/x{3,}/i.test(p.rera) && <>MahaRERA Reg. No. {p.rera} · </>}
+              <Link href={`/locations/${loc.slug}`}>{loc.name}</Link> · Images are representative.
             </p>
           </div>
 

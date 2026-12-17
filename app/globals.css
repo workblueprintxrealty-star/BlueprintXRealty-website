@@ -4866,3 +4866,33 @@ html:not(.is-revealing):not(.is-loaded) .hero__title-lg {
 @media (max-width: 760px) {
   .footer__credit { justify-content: flex-start; padding-bottom: 64px; }
 }
+
+/* lighter, smaller burger menu */
+.menu-toggle {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  gap: 9px;
+}
+.menu-toggle span {
+  width: 18px;
+  height: 1px;
+  box-shadow: 0 5px 0 currentColor;
+  transform: translateY(-2.5px);
+}
+
+/* mobile menu: always breathing room between the logo and the links */
+.mobile-menu {
+  overflow-y: auto;
+}
+.mobile-menu__top {
+  flex-shrink: 0;
+  margin-bottom: 56px;
+}
+.mobile-menu nav a {
+  font-size: clamp(22px, 6.2vw, 34px);
+  padding: 8px 0;
+}
+.mobile-menu__foot {
+  margin-top: 32px;
+}
