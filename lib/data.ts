@@ -559,6 +559,7 @@ for (const l of listings) {
 export const developerLogos = media.developers as Record<string, string>;
 export const brochures = media.brochures as Record<string, string>;
 export const heroVideo = media.heroVideo as string | null;
+export const heroVideos = (media.heroVideos ?? []) as string[];
 
 /* ------------------------------------ Helpers ------------------------------------ */
 

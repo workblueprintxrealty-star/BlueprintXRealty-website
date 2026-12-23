@@ -4896,3 +4896,12 @@ html:not(.is-revealing):not(.is-loaded) .hero__title-lg {
 .mobile-menu__foot {
   margin-top: 32px;
 }
+
+/* hero films crossfade: only the front one is visible */
+.hero__video {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero__video.is-front {
+  opacity: 1;
+}

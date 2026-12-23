@@ -7,7 +7,7 @@
  *   public/listings/<listing-slug>/hero.jpg, gallery-1.jpg, …
  *   public/developers/<developer-slug>.(svg|png|webp)
  *   public/brochures/<project-slug>.pdf
- *   public/video/hero.(mp4|webm)
+ *   public/video/hero.(mp4|webm), hero-2.mp4, hero-3.mp4, … (played one after another)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -45,16 +45,21 @@ for (const f of list(path.join(root, "brochures"))) {
   if (m) brochures[m[1]] = url("brochures", f);
 }
 
-const videoFile = list(path.join(root, "video")).find((f) => /^hero\.(mp4|webm)$/i.test(f));
+const videoNum = (f) => Number(f.match(/^hero(?:-(\d+))?\./i)?.[1] ?? 1);
+const heroVideos = list(path.join(root, "video"))
+  .filter((f) => /^hero(-\d+)?\.(mp4|webm)$/i.test(f))
+  .sort((a, b) => videoNum(a) - videoNum(b))
+  .map((f) => url("video", f));
 
 const media = {
   projects: scanFolders("projects"),
   listings: scanFolders("listings"),
   developers,
   brochures,
-  heroVideo: videoFile ? url("video", videoFile) : null,
+  heroVideo: heroVideos[0] ?? null,
+  heroVideos,
 };
 
 fs.writeFileSync(path.join(process.cwd(), "lib", "media.json"), JSON.stringify(media, null, 2) + "\n");
-const count = Object.keys(media.projects).length + Object.keys(media.listings).length + Object.keys(developers).length + Object.keys(brochures).length + (media.heroVideo ? 1 : 0);
+const count = Object.keys(media.projects).length + Object.keys(media.listings).length + Object.keys(developers).length + Object.keys(brochures).length + heroVideos.length;
 console.log(`scan-media: ${count} drop-in item(s) found`);

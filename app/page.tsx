@@ -8,7 +8,8 @@ import Reveal from "@/components/Reveal";
 import RollingNumber from "@/components/RollingNumber";
 import Parallax from "@/components/Parallax";
 import { CtaBand, Faq, Marquee } from "@/components/Sections";
-import { faqs, heroVideo, locations } from "@/lib/data";
+import { faqs, heroVideos, locations } from "@/lib/data";
+import HeroVideo from "@/components/HeroVideo";
 import { photo, site } from "@/lib/site";
 import { getCatalog } from "@/lib/content";
 
@@ -29,12 +30,8 @@ export default async function Home() {
             sizes="100vw"
             quality={85}
           />
-          {heroVideo && (
-            // Drop public/video/hero.mp4 in to replace the still with a muted, looping film.
-            <video className="hero__video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-              <source src={heroVideo} type={heroVideo.endsWith(".webm") ? "video/webm" : "video/mp4"} />
-            </video>
-          )}
+          {/* public/video/hero.mp4, hero-2.mp4, … play in order over the still photo */}
+          <HeroVideo srcs={heroVideos} />
         </Parallax>
         <div className="container hero__content">
           <div className="hero__copy">
