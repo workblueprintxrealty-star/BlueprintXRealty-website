@@ -28,11 +28,15 @@ export default function ListingsExplorer({ listings }: { listings: Listing[] }) 
           {list.length} {list.length === 1 ? "home" : "homes"}
         </span>
       </div>
-      <div className="project-grid project-grid--three">
-        {list.map((l) => (
-          <ListingCard key={l.slug} listing={l} />
-        ))}
-      </div>
+      {list.length > 0 ? (
+        <div className="project-grid project-grid--three">
+          {list.map((l) => (
+            <ListingCard key={l.slug} listing={l} />
+          ))}
+        </div>
+      ) : (
+        <p className="empty">New homes are being added. Tell us what you are looking for and we will share matching homes.</p>
+      )}
     </>
   );
 }

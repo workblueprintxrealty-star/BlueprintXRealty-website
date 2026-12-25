@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!d) return {};
   return {
     title: `${d.name} Projects in Mumbai`,
-    description: `New and ready ${d.name} residences in South Mumbai. Prices, floor plans and site visits through Blueprint X Realty.`,
+    description: `New and ready ${d.name} residences in Mumbai. Prices, floor plans and site visits through Blueprint X Realty.`,
     alternates: { canonical: `/developers/${d.slug}` },
   };
 }

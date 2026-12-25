@@ -17,6 +17,12 @@ const lines = (f: FormData, k: string) =>
     .map((x) => x.trim())
     .filter(Boolean)
     .slice(0, 30);
+/** "a | b | c" per line -> objects with the given keys (for flat types and facts). */
+const piped = <K extends string>(f: FormData, k: string, keys: K[]) =>
+  lines(f, k).map((l) => {
+    const parts = l.split("|").map((x) => x.trim());
+    return Object.fromEntries(keys.map((key, i) => [key, (parts[i] ?? "").slice(0, 80)])) as Record<K, string>;
+  });
 const num = (f: FormData, k: string) => {
   const v = text(f, k, 40);
   const n = v ? Number(v) : NaN;
@@ -87,6 +93,8 @@ export async function saveProperty(_prev: SaveState, form: FormData): Promise<Sa
     description: text(form, "description", 4000),
     highlights: lines(form, "highlights"),
     amenities: lines(form, "amenities"),
+    units: piped(form, "units", ["type", "carpet", "price"]),
+    facts: piped(form, "facts", ["label", "value"]),
     floor: text(form, "floor", 40),
     furnishing: text(form, "furnishing", 40),
     parking: text(form, "parking", 40),

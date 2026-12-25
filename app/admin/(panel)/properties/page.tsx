@@ -20,9 +20,16 @@ async function Properties({ searchParams }: { searchParams: PageProps<"/admin/pr
   const { db } = await requireAdmin();
   const sp = await searchParams;
   const kind = typeof sp.kind === "string" && (KINDS as readonly string[]).includes(sp.kind) ? sp.kind : "all";
+  const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 80) : "";
+  const loc = typeof sp.loc === "string" && locations.some((l) => l.slug === sp.loc) ? sp.loc : "";
 
   let query = db.from("properties").select("*").order("kind").order("sort").order("created_at", { ascending: false });
   if (kind !== "all") query = query.eq("kind", kind);
+  if (loc) query = query.eq("location", loc);
+  if (q) {
+    const like = `%${q.replace(/[%_,()]/g, " ")}%`;
+    query = query.or(`name.ilike.${like},slug.ilike.${like},area.ilike.${like}`);
+  }
   const { data, error } = await query;
   const rows = (data ?? []) as PropertyRow[];
 
@@ -59,13 +66,36 @@ async function Properties({ searchParams }: { searchParams: PageProps<"/admin/pr
             </Link>
           ))}
         </div>
+        <form className="adm-filter" action="/admin/properties" method="get">
+          {kind !== "all" && <input type="hidden" name="kind" value={kind} />}
+          <input type="search" name="q" defaultValue={q} placeholder="Search by name" aria-label="Search properties by name" className="adm-filter__input" />
+          <select name="loc" defaultValue={loc} aria-label="Filter by area" className="adm-filter__select">
+            <option value="">All areas</option>
+            {locations.map((l) => (
+              <option key={l.slug} value={l.slug}>
+                {l.name}
+              </option>
+            ))}
+          </select>
+          <button type="submit" className="adm-btn">Filter</button>
+          {(q || loc) && (
+            <Link href={kind === "all" ? "/admin/properties" : `/admin/properties?kind=${kind}`} className="adm-btn">
+              Clear
+            </Link>
+          )}
+        </form>
       </div>
 
       {error ? (
         <div className="adm-note adm-note--warn">
           <strong>Properties could not load.</strong> {error.message}. Check that <code>supabase/schema.sql</code> has been run.
         </div>
-      ) : rows.length ? (
+      ) : rows.length || q || loc ? (
+        rows.length === 0 ? (
+          <div className="adm-card adm-empty-state">
+            <p className="adm-sub">No properties match this search.</p>
+          </div>
+        ) : (
         <div className="adm-card adm-card--flush">
           <table className="adm-table adm-table--props">
             <thead>
@@ -120,6 +150,7 @@ async function Properties({ searchParams }: { searchParams: PageProps<"/admin/pr
             </tbody>
           </table>
         </div>
+        )
       ) : (
         <div className="adm-card adm-empty-state">
           <h2 className="adm-h2">No properties yet</h2>

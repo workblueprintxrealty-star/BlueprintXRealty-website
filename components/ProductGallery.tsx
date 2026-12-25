@@ -1,10 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import Modal from "./Modal";
+import { useRef, useState } from "react";
 
-/** Architectural storyboard gallery with slow filmic Ken Burns motion, frame counter, and lightbox. */
+/** Photo gallery: main photo with arrows and counter (desktop), swipe and thumbnails (all sizes). */
 export default function ProductGallery({
   images,
   alt,
@@ -16,7 +15,7 @@ export default function ProductGallery({
 }) {
   const photos = Array.from(new Set(images.filter(Boolean)));
   const [index, setIndex] = useState(0);
-  const [expanded, setExpanded] = useState(false);
+  const touchX = useRef<number | null>(null);
 
   const count = photos.length;
   const active = photos[index] ?? photos[0];
@@ -26,12 +25,23 @@ export default function ProductGallery({
 
   return (
     <div className="pdp-gallery">
-      <div className="pdp-gallery__stage">
+      <div
+        className="pdp-gallery__stage"
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null || count < 2) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+          touchX.current = null;
+        }}
+      >
         {active && (
           <div key={active} className="pdp-gallery__frame">
             <Image
               src={active}
-              alt={`${alt} — photo ${index + 1}`}
+              alt={`${alt}, photo ${index + 1}`}
               fill
               priority
               sizes="(max-width: 960px) 100vw, 52vw"
@@ -48,17 +58,6 @@ export default function ProductGallery({
               {pad(index)} / {pad(count - 1)}
             </span>
           )}
-          <button
-            type="button"
-            className="pdp-gallery__expand"
-            onClick={() => setExpanded(true)}
-            aria-label="Expand image"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-            </svg>
-            <span>Expand</span>
-          </button>
         </div>
 
         {count > 1 && (
@@ -106,26 +105,6 @@ export default function ProductGallery({
         </div>
       )}
 
-      <Modal open={expanded} onClose={() => setExpanded(false)} title={`${alt} — full view`}>
-        <div className="pdp-lightbox">
-          <div className="pdp-lightbox__img">
-            {active && <Image src={active} alt={`${alt} — full view ${index + 1}`} fill sizes="90vw" quality={90} />}
-          </div>
-          {count > 1 && (
-            <div className="pdp-lightbox__bar">
-              <button type="button" className="btn" onClick={prev}>
-                Previous
-              </button>
-              <span className="pdp-lightbox__count">
-                {pad(index)} / {pad(count - 1)}
-              </span>
-              <button type="button" className="btn" onClick={next}>
-                Next
-              </button>
-            </div>
-          )}
-        </div>
-      </Modal>
     </div>
   );
 }

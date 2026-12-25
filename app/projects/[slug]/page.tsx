@@ -1,14 +1,13 @@
+import BackButton from "@/components/BackButton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
-import Gallery from "@/components/Gallery";
-import JsonLd, { projectLd } from "@/components/JsonLd";
-import PageHero from "@/components/PageHero";
+import JsonLd, { breadcrumbLd, projectLd } from "@/components/JsonLd";
+import ProductGallery from "@/components/ProductGallery";
 import ProjectActions from "@/components/ProjectActions";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectTabs from "@/components/ProjectTabs";
-import Reveal from "@/components/Reveal";
 import { brochureFor } from "@/lib/assets";
 import { bhkTypes, connectivity, getDeveloper, getLocation } from "@/lib/data";
 import { getCatalog } from "@/lib/content";
@@ -27,12 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const loc = getLocation(p.location);
   const dev = getDeveloper(p.developer);
-  const title = `${p.name}, ${loc?.name} | ${p.configurations} by ${dev?.name}`;
+  const bhk = p.configurations.replace(/ Residences?/i, "");
+  const title = `${p.name}, ${loc?.name ?? "Mumbai"}: ${/BHK$/.test(bhk) ? `${bhk} Flats` : bhk}, Price & Floor Plans`;
+  const rera = p.rera && !/x{3,}/i.test(p.rera) ? ` MahaRERA ${p.rera}.` : "";
+  const description = `${p.name} by ${dev?.name ?? "the developer"} in ${loc?.name ?? "Mumbai"}: ${bhk}, ${p.carpet} carpet, ${p.price}. ${/ready/i.test(p.possession) ? "Ready to move" : `Possession ${p.possession}`}.${rera} Floor plans, brochure and site visits with Blueprint X Realty.`;
   return {
     title,
-    description: `${p.summary} ${p.configurations} at ${p.name}, ${loc?.name}. Floor plans, pricing and site visits through Blueprint X Realty.`,
+    description,
     alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: { title, images: [{ url: p.image }] },
+    openGraph: { title, description, type: "website", url: `/projects/${p.slug}`, images: [{ url: p.image, alt: `${p.name}, ${loc?.name}` }] },
+    twitter: { card: "summary_large_image", title, description, images: [p.image] },
   };
 }
 
@@ -48,111 +51,133 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
-        image={p.image}
-        eyebrow={`${dev.name} · ${loc.name} · ${p.status}`}
-        title={p.name}
-        lede={p.tagline}
-        ledeStrong
-        crumbs={[
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", href: "/" },
           { name: "Projects", href: "/projects" },
           { name: p.name, href: `/projects/${p.slug}` },
-        ]}
-      >
-        <ProjectActions
-          slug={p.slug}
-          projectName={p.name}
-          areaName={loc.name}
-          configurations={p.configurations}
-          brochureUrl={brochureFor(p.slug)}
-        />
-      </PageHero>
+        ])}
+      />
+      <div className="pdp-band" aria-hidden="true" />
 
-      <section className="section--tight" style={{ paddingBottom: 0 }}>
-        <div className="container">
-          <dl className="facts">
-            <div>
-              <dt>Configuration</dt>
-              <dd>{p.configurations.replace(" Residences", "")}</dd>
-            </div>
-            <div>
-              <dt>Carpet area</dt>
-              <dd>{p.carpet}</dd>
-            </div>
-            <div>
-              <dt>Possession</dt>
-              <dd>{p.possession}</dd>
-            </div>
-            <div>
-              <dt>Price</dt>
-              <dd>{p.price}</dd>
-            </div>
-          </dl>
+      <section className="pdp">
+        <div className="container pdp__back">
+          <BackButton fallback="/projects" />
+        </div>
+        <div className="container pdp__grid">
+          <div className="pdp__media">
+            <ProductGallery images={[p.image, ...p.gallery]} alt={`${p.name}, ${loc.name}`} ribbon={p.ribbon} />
+          </div>
+
+          <div className="pdp__info">
+            <p className="qv__eyebrow">
+              {dev.name} · {p.status}
+            </p>
+            <h1 className="display display-m pdp__title">{p.name}</h1>
+            <p className="qv__tagline">{p.tagline}</p>
+
+            <dl className="qv__specs pdp__specs">
+              <div>
+                <dt>Configuration</dt>
+                <dd>{p.configurations.replace(" Residences", "")}</dd>
+              </div>
+              <div>
+                <dt>Carpet area</dt>
+                <dd>{p.carpet}</dd>
+              </div>
+              <div>
+                <dt>Possession</dt>
+                <dd>{p.possession}</dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd>{p.price}</dd>
+              </div>
+            </dl>
+
+            <p className="qv__summary">{p.summary}</p>
+
+            <ProjectActions
+              variant="pdp"
+              slug={p.slug}
+              projectName={p.name}
+              areaName={loc.name}
+              configurations={p.configurations}
+              brochureUrl={brochureFor(p.slug)}
+            />
+
+            <p className="pdp__note">
+              {/* shown only once a real number is entered in admin (placeholders contain XXX) */}
+              {p.rera && !/x{3,}/i.test(p.rera) && <>MahaRERA Reg. No. {p.rera} · </>}
+              Images are representative. Prices and areas are indicative and subject to change.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container detail">
-          <div>
-            <Reveal className="prose">
-              <p className="eyebrow">Overview</p>
-              <h2 className="display display-m">About {p.name}</h2>
-              <p className="lede" style={{ marginTop: 28 }}>
-                {p.summary} {p.description[0]}
-              </p>
-            </Reveal>
+      <section className="pdp-more">
+        <div className="container pdp-more__grid">
+          <div className="pdp-more__main">
+            <div className="pdp-box">
+              <h2 className="pdp-box__title">About {p.name}</h2>
+              {p.description.map((para) => (
+                <p key={para.slice(0, 40)} className="pdp-box__text">
+                  {para}
+                </p>
+              ))}
+            </div>
 
-            <Reveal style={{ marginTop: 72 }}>
-              <p className="eyebrow">Highlights</p>
-              <ul className="tick-list">
-                {p.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </Reveal>
+            {p.facts && p.facts.length > 0 && (
+              <div className="pdp-box">
+                <h2 className="pdp-box__title">At a glance</h2>
+                <dl className="glance">
+                  {p.facts.map((f) => (
+                    <div key={f.label}>
+                      <dt>{f.label}</dt>
+                      <dd>{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
 
-            <p className="muted" style={{ marginTop: 56, fontSize: 13 }}>
-              {/* shown only once a real number is entered in admin (placeholders contain XXX) */}
-              {p.rera && !/x{3,}/i.test(p.rera) && <>MahaRERA Reg. No. {p.rera} · </>}
-              <Link href={`/locations/${loc.slug}`}>{loc.name}</Link> · Images are representative.
-            </p>
+            {p.highlights.length > 0 && (
+              <div className="pdp-box">
+                <h2 className="pdp-box__title">Highlights</h2>
+                <ul className="tick-list">
+                  {p.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
-          <aside className="detail__aside" id="enquire-project">
+          <aside className="detail__aside pdp-more__aside" id="enquire-project">
             <h2>Enquire about {p.name}</h2>
             <p style={{ margin: 0, opacity: 0.85, fontSize: 15 }}>Floor plans, current pricing and a private site visit.</p>
             <EnquiryForm dark compact project={p.name} submitLabel="Send enquiry" />
           </aside>
         </div>
-      </section>
 
-      <section className="section section--white">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">Plans, amenities &amp; location</p>
-              <h2 className="display display-m">Inside {p.name}</h2>
-            </div>
+          <div className="pdp-box pdp-more__wide">
+            <h2 className="pdp-box__title">Floor plans, amenities &amp; location</h2>
+            <ProjectTabs
+              projectName={p.name}
+              units={p.units}
+              address={p.address}
+              bhk={bhkTypes(p.configurations)}
+              carpet={p.carpet}
+              amenities={p.amenities}
+              connectivity={connectivity[p.location] ?? []}
+              brochureUrl={brochureFor(p.slug)}
+            />
           </div>
-          <ProjectTabs
-            projectName={p.name}
-            address={p.address}
-            bhk={bhkTypes(p.configurations)}
-            carpet={p.carpet}
-            amenities={p.amenities}
-            connectivity={connectivity[p.location] ?? []}
-            brochureUrl={brochureFor(p.slug)}
-          />
         </div>
       </section>
 
-      <section className="section--tight">
-        <div className="container">
-          <Gallery images={[...p.gallery, p.image]} title={p.name} />
-        </div>
-      </section>
-
-      <section className="section section--sand">
+      <section className="section section--sand pdp-similar">
         <div className="container">
           <div className="section-head">
             <div>

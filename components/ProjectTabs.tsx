@@ -5,6 +5,8 @@ import BrochureModal from "./BrochureModal";
 
 type Props = {
   projectName: string;
+  /** Flat-wise details; when present they replace the generic BHK cards. */
+  units?: { type: string; carpet: string; price: string }[];
   address: string;
   bhk: number[];
   carpet: string;
@@ -61,7 +63,7 @@ function AmenityIcon({ name }: { name: string }) {
   );
 }
 
-export default function ProjectTabs({ projectName, address, bhk, carpet, amenities, connectivity, brochureUrl }: Props) {
+export default function ProjectTabs({ projectName, units = [], address, bhk, carpet, amenities, connectivity, brochureUrl }: Props) {
   const uid = useId();
   const [tab, setTab] = useState<(typeof TABS)[number]>("Floor plans");
   const [brochure, setBrochure] = useState(false);
@@ -86,7 +88,35 @@ export default function ProjectTabs({ projectName, address, bhk, carpet, ameniti
       </div>
 
       <div role="tabpanel" id={`${uid}-${tab}-panel`} aria-labelledby={`${uid}-${tab}`} className="ptabs__panel">
-        {tab === "Floor plans" && (
+        {tab === "Floor plans" && units.length > 0 && (
+          <div className="plans">
+            {units.map((u) => (
+              <article key={u.type + u.carpet} className="plan">
+                <PlanSketch rooms={Math.max(1, Math.min(Number(u.type.match(/\d+/)?.[0] ?? 3), 5))} />
+                <div className="plan__body">
+                  <h3>{u.type}</h3>
+                  <dl className="plan__meta">
+                    {u.carpet && (
+                      <div>
+                        <dt>Carpet</dt>
+                        <dd>{u.carpet}</dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>Price</dt>
+                      <dd>{u.price || "On request"}</dd>
+                    </div>
+                  </dl>
+                  <button type="button" className="link-line" onClick={() => setBrochure(true)}>
+                    Request floor plan
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {tab === "Floor plans" && units.length === 0 && (
           <div className="plans">
             {(bhk.length ? bhk : [3]).map((n) => (
               <article key={n} className="plan">

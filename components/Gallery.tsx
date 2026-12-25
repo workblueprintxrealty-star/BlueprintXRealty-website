@@ -9,7 +9,16 @@ import { createPortal } from "react-dom";
  * The grid shows the first three photos; the viewer shows them all.
  * Keyboard: ← → to move, Esc to close. Touch: swipe left / right.
  */
-export default function Gallery({ images, title }: { images: string[]; title: string }) {
+export default function Gallery({
+  images,
+  title,
+  stacked = false,
+}: {
+  images: string[];
+  title: string;
+  /** Show every photo, one below the other, instead of the three-photo grid. */
+  stacked?: boolean;
+}) {
   const [index, setIndex] = useState<number | null>(null);
   const ref = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
@@ -37,13 +46,13 @@ export default function Gallery({ images, title }: { images: string[]; title: st
 
   return (
     <>
-      <div className="gallery">
-        {images.slice(0, 3).map((src, i) => (
+      <div className={stacked ? "gallery gallery--stacked" : "gallery"}>
+        {(stacked ? images : images.slice(0, 3)).map((src, i) => (
           <figure key={src}>
             <button type="button" className="gallery__open" onClick={() => setIndex(i)} aria-label={`Open photo ${i + 1} of ${count}`}>
-              <Image src={src} alt={`${title}, image ${i + 1}`} fill sizes={i === 0 ? "(max-width: 760px) 100vw, 66vw" : "33vw"} />
+              <Image src={src} alt={`${title}, image ${i + 1}`} fill sizes={stacked || i === 0 ? "(max-width: 760px) 100vw, 66vw" : "33vw"} />
             </button>
-            {i === 2 && count > 3 && <span className="gallery__more">+{count - 3} photos</span>}
+            {!stacked && i === 2 && count > 3 && <span className="gallery__more">+{count - 3} photos</span>}
           </figure>
         ))}
       </div>

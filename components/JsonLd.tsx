@@ -32,7 +32,7 @@ export const organizationLd = () => ({
     postalCode: site.contact.address.postalCode,
     addressCountry: site.contact.address.country,
   },
-  areaServed: ["South Mumbai", "Mumbai", "Navi Mumbai"].map((name) => ({ "@type": "City", name })),
+  areaServed: ["South Mumbai", "Worli", "Lower Parel", "Wadala", "Sion", "Chembur", "Mumbai", "Navi Mumbai"].map((name) => ({ "@type": "City", name })),
   sameAs: Object.values(site.social),
 });
 
@@ -47,24 +47,55 @@ export const breadcrumbLd = (items: { name: string; href: string }[]) => ({
   })),
 });
 
+/** "₹ 2.3 Cr onwards" / "₹ 99 Lakh onwards" → rupees; null when not a number (e.g. "On request"). */
+export const rupees = (price: string): number | null => {
+  const m = price.replace(/,/g, "").match(/([\d.]+)\s*(cr|crore|l|lakh|lac)/i);
+  if (!m) return null;
+  return Math.round(parseFloat(m[1]) * (/^c/i.test(m[2]) ? 1e7 : 1e5));
+};
+
 export const projectLd = (p: Project) => {
   const loc = getLocation(p.location);
   const dev = getDeveloper(p.developer);
+  const url = abs(`/projects/${p.slug}`);
+  const pin = p.address.match(/\b\d{6}\b/)?.[0];
+  const prices = [p.price, ...(p.units ?? []).map((u) => u.price)].map(rupees).filter((n): n is number => n !== null);
   return {
     "@context": "https://schema.org",
     "@type": "ApartmentComplex",
+    "@id": `${url}#residence`,
     name: p.name,
-    url: abs(`/projects/${p.slug}`),
-    description: p.summary,
+    url,
+    description: `${p.summary} ${p.configurations}, ${p.carpet} carpet. ${/ready/i.test(p.possession) ? "Ready to move" : `Possession ${p.possession}`}.`,
     image: [p.image, ...p.gallery],
     address: {
       "@type": "PostalAddress",
-      addressLocality: loc?.name,
+      streetAddress: p.address,
+      addressLocality: loc?.name ?? "Mumbai",
       addressRegion: "Maharashtra",
+      ...(pin && { postalCode: pin }),
       addressCountry: "IN",
     },
+    ...(p.coords && { geo: { "@type": "GeoCoordinates", latitude: p.coords[0], longitude: p.coords[1] } }),
+    containsPlace: (p.units ?? []).map((u) => ({
+      "@type": "Apartment",
+      name: `${u.type} at ${p.name}`,
+      floorSize: { "@type": "QuantitativeValue", value: u.carpet, unitText: "sq. ft. carpet" },
+    })),
     amenityFeature: p.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+    ...(prices.length > 0 && {
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "INR",
+        lowPrice: Math.min(...prices),
+        ...(Math.max(...prices) > Math.min(...prices) && { highPrice: Math.max(...prices) }),
+        availability: "https://schema.org/InStock",
+        url,
+        seller: { "@id": abs("/#organization") },
+      },
+    }),
     ...(dev && { brand: { "@type": "Organization", name: dev.name } }),
+    ...(p.rera && !/x{3,}/i.test(p.rera) && { identifier: { "@type": "PropertyValue", name: "MahaRERA", value: p.rera } }),
   };
 };
 

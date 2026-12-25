@@ -244,6 +244,26 @@ export default function PropertyForm({
           <Area label="Description" name="description" defaultValue={p?.description} rows={5} hint="Separate paragraphs with a blank line." />
           <Area label="Highlights" name="highlights" defaultValue={(p?.highlights ?? []).join("\n")} rows={4} hint="One per line." placeholder={"Sea-facing decks\nClubhouse & wellness floor"} />
           {primary && <Area label="Amenities" name="amenities" defaultValue={(p?.amenities ?? []).join("\n")} rows={4} hint="One per line." placeholder={"Temperature-controlled pool\nFully equipped gymnasium"} />}
+          {primary && (
+            <Area
+              label="Flat types"
+              name="units"
+              defaultValue={(p?.units ?? []).map((u) => [u.type, u.carpet, u.price].join(" | ")).join("\n")}
+              rows={4}
+              hint="One per line: type | carpet area | price. Shown on the Floor plans tab."
+              placeholder={"3 BHK | 1,218 sq. ft. | ₹ 6.2 Cr onwards\n4 BHK | 1,754 sq. ft. | Price on request"}
+            />
+          )}
+          {primary && (
+            <Area
+              label="At a glance"
+              name="facts"
+              defaultValue={(p?.facts ?? []).map((x) => [x.label, x.value].join(" | ")).join("\n")}
+              rows={4}
+              hint="One per line: label | value."
+              placeholder={"Land parcel | 4.2 acres\nTowers | 4 (G+18)"}
+            />
+          )}
         </div>
       </section>
 

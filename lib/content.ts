@@ -8,6 +8,8 @@ import {
   type ListingDetails,
   type Project,
   type Status,
+  type Unit,
+  type Fact,
 } from "./data";
 import { publicClient } from "./supabase/public";
 
@@ -47,6 +49,8 @@ export type PropertyRow = {
   parking: string | null;
   facing: string | null;
   images: PropertyImage[];
+  units?: Unit[] | null;
+  facts?: Fact[] | null;
   ribbon: string | null;
   featured: boolean;
   published: boolean;
@@ -88,6 +92,8 @@ export function rowToProject(r: PropertyRow): Project {
     image: imgs[0] ?? FALLBACK_IMAGE,
     gallery: imgs.length > 1 ? imgs.slice(1) : imgs,
     featured: r.featured,
+    units: r.units ?? [],
+    facts: r.facts ?? [],
     ribbon: r.ribbon ?? undefined,
     coords: r.lat != null && r.lng != null ? [r.lat, r.lng] : undefined,
   };

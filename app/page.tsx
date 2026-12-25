@@ -115,6 +115,7 @@ export default async function Home() {
       </section>
 
       {/* -------------------------------------------- Resale & rentals */}
+      {listings.length > 0 && (
       <section className="section section--white">
         <div className="container">
           <div className="section-head">
@@ -146,6 +147,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      )}
 
       <LaunchCircle neighbourhoods={locations.map((l) => l.name)} />
 

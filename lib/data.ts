@@ -12,6 +12,11 @@ import { photo } from "./site";
 
 export type Status = "New Launch" | "Under Construction" | "Ready to Move";
 
+/** One flat type in a project: shown on the Floor plans tab. */
+export type Unit = { type: string; carpet: string; price: string };
+/** One "at a glance" fact, e.g. Towers: 4. */
+export type Fact = { label: string; value: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -34,6 +39,8 @@ export type Project = {
   featured?: boolean;
   /** Short ribbon on the card. Use on one or two projects only. */
   ribbon?: string;
+  units?: Unit[];
+  facts?: Fact[];
   /** [latitude, longitude] for the map view; sample projects use projectCoords. */
   coords?: [number, number];
 };
@@ -70,6 +77,58 @@ export const developers: Developer[] = [
   { slug: "hiranandani", name: "Hiranandani", short: "Hiranandani", blurb: "Developers of planned townships and residential towers across Mumbai and Navi Mumbai." },
   { slug: "tata-housing", name: "Tata Housing", short: "Tata Housing", blurb: "The residential development arm of the Tata Group." },
   { slug: "runwal", name: "Runwal Group", short: "Runwal", blurb: "A Mumbai developer with residential projects spanning the island city and suburbs." },
+  { slug: "supreme-universal", name: "Supreme Universal", short: "Supreme", blurb: "A Mumbai developer with residential projects across the city's central and eastern suburbs." },
+  { slug: "safal-group", name: "Safal Group", short: "Safal", blurb: "A Chembur-rooted developer with a long record of residential projects in the eastern suburbs." },
+  { slug: "tridhaatu-realty", name: "Tridhaatu Realty", short: "Tridhaatu", blurb: "A Mumbai developer known for premium residential towers in Chembur and Matunga." },
+  { slug: "meraki-habitats", name: "Meraki Habitats", short: "Meraki", blurb: "The developer of One Meraki, a gated multi-tower community in Chembur East." },
+  { slug: "house-of-hiranandani", name: "House of Hiranandani", short: "House of Hiranandani", blurb: "The Hiranandani group's residential brand, behind planned communities across Mumbai, Thane and beyond." },
+  { slug: "crest-ventures", name: "Crest Ventures", short: "Crest", blurb: "A Mumbai real estate and financial services group, developing golf-facing residences in Chembur." },
+  { slug: "roswalt-realty", name: "Roswalt Realty", short: "Roswalt", blurb: "A Mumbai developer with residential projects across Chembur and the eastern suburbs." },
+  { slug: "shree-krishna-group", name: "Shree Krishna Group (SKG)", short: "SKG", blurb: "A Chembur-based developer behind a long run of residential redevelopments across Chembur East." },
+  { slug: "hubtown", name: "Hubtown", short: "Hubtown", blurb: "A listed Mumbai developer of residential and commercial projects, including the ten-acre Hubtown Seasons in Chembur." },
+  { slug: "chandak-group", name: "Chandak Group", short: "Chandak", blurb: "A Mumbai developer with residential projects across the western and eastern suburbs." },
+  { slug: "swastik-group", name: "Swastik Group", short: "Swastik", blurb: "A Mumbai developer with a series of residential buildings across Chembur." },
+  { slug: "thapar-realtors", name: "Thapar Realtors", short: "Thapar", blurb: "A Chembur developer known for compact, well-located residential towers." },
+  { slug: "heritage-group", name: "Heritage Group", short: "Heritage", blurb: "A Chembur developer with residential buildings across the neighbourhood." },
+  { slug: "tricity-realty", name: "Tricity Inspired Realty", short: "Tricity", blurb: "A Mumbai developer of boutique residential towers in Chembur and the eastern suburbs." },
+  { slug: "mahavir-group", name: "Mahavir Group", short: "Mahavir", blurb: "A Chembur developer behind the Arham series of residential towers in Chembur East." },
+  { slug: "atul-projects", name: "Atul Projects", short: "Atul Projects", blurb: "A Mumbai developer with completed residential buildings in Chembur." },
+  { slug: "omkar-realtors", name: "Omkar Realtors & Developers", short: "Omkar", blurb: "A Mumbai developer of landmark high-rise residences in Worli and the city's central suburbs." },
+  { slug: "techno-group", name: "Techno Group", short: "Techno Group", blurb: "A Mumbai developer of boutique luxury residences in Worli." },
+  { slug: "indiabulls-real-estate", name: "Indiabulls Real Estate", short: "Indiabulls", blurb: "A national developer behind large luxury residential towers in Worli and Lower Parel." },
+  { slug: "embassy-group", name: "Embassy Group", short: "Embassy", blurb: "A leading Indian developer, bringing large-format luxury residences to Worli." },
+  { slug: "aurum-ventures", name: "Aurum RealEstate", short: "Aurum", blurb: "A Mumbai developer of limited-edition luxury residences in Worli." },
+  { slug: "avighna-india", name: "Avighna India", short: "Avighna", blurb: "A Worli-based developer of ultra-luxury residences on Dr. Annie Besant Road and in Lower Parel." },
+  { slug: "prestige-group", name: "Prestige Group", short: "Prestige", blurb: "One of India's largest developers, with ultra-luxury sea-facing residences in Worli." },
+  { slug: "sugee-group", name: "Sugee Group", short: "Sugee", blurb: "A Mumbai developer of sea-facing residential towers in Worli and Dadar." },
+  { slug: "shree-naman-group", name: "Shree Naman Group", short: "Naman", blurb: "A Mumbai developer of super-luxury residences on Worli Sea Face." },
+  { slug: "vraj-group", name: "Vraj Group", short: "Vraj", blurb: "A Mumbai developer of residential towers in Worli." },
+  { slug: "provenance-land", name: "Provenance Land", short: "Provenance", blurb: "Developer of the Four Seasons Private Residences in Worli." },
+  { slug: "shree-ram-urban", name: "Shree Ram Urban Infrastructure", short: "Shree Ram Urban", blurb: "Developer of Palais Royale, one of Mumbai's tallest residential towers, in Worli." },
+  { slug: "raymond-realty", name: "Raymond Realty", short: "Raymond", blurb: "The real estate arm of the Raymond Group, building large gated communities in Wadala, Sion and Thane." },
+  { slug: "ajmera-group", name: "Ajmera Group", short: "Ajmera", blurb: "A Mumbai developer behind the Ajmera i-Land towers and Ajmera Manhattan in Wadala." },
+  { slug: "siddha-group", name: "Siddha Group", short: "Siddha", blurb: "A developer of high-rise residential towers in Wadala and across Mumbai and Kolkata." },
+  { slug: "dosti-realty", name: "Dosti Realty", short: "Dosti", blurb: "A Mumbai developer of large gated communities in Wadala, Sion and Thane." },
+  { slug: "lt-realty", name: "L&T Realty", short: "L&T Realty", blurb: "The real estate arm of Larsen & Toubro, known for engineering-led residential towers such as Crescent Bay in Parel." },
+  { slug: "peninsula-land", name: "Peninsula Land", short: "Peninsula", blurb: "An Ashok Piramal Group developer behind Ashok Towers, Ashok Gardens, Celestia Spaces and Salsette 27 in central Mumbai." },
+  { slug: "bombay-realty", name: "Bombay Realty", short: "Bombay Realty", blurb: "The Wadia Group's real estate arm, developer of Island City Center on the former Bombay Dyeing mill land in Dadar East." },
+  { slug: "bhoomi-group", name: "Bhoomi Group", short: "Bhoomi", blurb: "A Mumbai developer of large mill-land residential towers in Parel and Lalbaug." },
+  { slug: "goshar-alliance", name: "Goshar Alliance", short: "Goshar", blurb: "A Mumbai developer of boutique residential towers in Matunga East." },
+  { slug: "lokhandwala-infrastructure", name: "Lokhandwala Infrastructure", short: "Lokhandwala", blurb: "Developer of Lokhandwala Minerva, one of Mumbai's tallest residential towers, at Mahalaxmi." },
+  { slug: "wadhwa-group", name: "The Wadhwa Group", short: "Wadhwa", blurb: "A Mumbai developer behind 25 South in Prabhadevi and large residential projects across the city." },
+  { slug: "ahuja-constructions", name: "Ahuja Constructions", short: "Ahuja", blurb: "Developer of Ahuja Towers, a landmark residential tower in Prabhadevi." },
+  { slug: "rohan-lifescapes", name: "Rohan Lifescapes", short: "Rohan", blurb: "A Mumbai developer of residential towers, including Aquino in Prabhadevi." },
+  { slug: "man-infraconstruction", name: "Man Infraconstruction (MICL)", short: "MICL", blurb: "A Mumbai developer and contractor behind Aaradhya Avaan in Tardeo." },
+  { slug: "ym-infra", name: "YM Infra and Sheth Creators", short: "YM Infra", blurb: "Joint developers of One Marina at Marine Lines." },
+  { slug: "shapoorji-pallonji", name: "Shapoorji Pallonji Real Estate", short: "Shapoorji Pallonji", blurb: "The real estate arm of one of India's oldest construction groups, with landmark South Mumbai residences." },
+  { slug: "dhuleva-group", name: "Dhuleva Group", short: "Dhuleva", blurb: "A South Mumbai developer of boutique residences in Malabar Hill." },
+  { slug: "prescon-group", name: "Prescon Group", short: "Prescon", blurb: "A Mumbai developer of residential towers in Mahim and the western suburbs." },
+  { slug: "adani-realty", name: "Adani Realty", short: "Adani", blurb: "The real estate arm of the Adani Group, with luxury residences at BKC and Bandra Reclamation." },
+  { slug: "raveshia-realty", name: "Raveshia Realty", short: "Raveshia", blurb: "A Mumbai developer partnering with Tonino Lamborghini on branded residences at Bandra Bay." },
+  { slug: "mj-shah-group", name: "MJ Shah Group", short: "MJ Shah", blurb: "A Mumbai developer of luxury residences in Bandra West." },
+  { slug: "flowline-developers", name: "Flowline Developers", short: "Flowline", blurb: "Developer of DLH Signature at Bandra Reclamation." },
+  { slug: "inspira-realty", name: "Inspira Realty", short: "Inspira", blurb: "A Mumbai developer of residential towers in Bandra West." },
+  { slug: "lotus-developers", name: "Lotus Developers", short: "Lotus", blurb: "A Mumbai developer of residences in Worli and Lower Parel." },
 ];
 
 /* ---------------------------------- Locations ---------------------------------- */
@@ -136,6 +195,162 @@ export const locations: Location[] = [
     landmarks: ["Phoenix Palladium", "Kamala Mills", "High Street Phoenix", "One Indiabulls Centre"],
   },
   {
+    slug: "tardeo",
+    name: "Tardeo",
+    region: "South Bombay",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Tardeo photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Between Malabar Hill and Mahalaxmi, with some of the city's tallest new towers.",
+    body: [
+      "Tardeo sits at the heart of South Bombay, between Malabar Hill, Mahalaxmi and Grant Road, and has become home to some of Mumbai's tallest residential towers, by Lodha, MICL and Shapoorji Pallonji.",
+      "Breach Candy, Pedder Road and Altamount Road are minutes away, and the Coastal Road puts Worli and Bandra a short drive north.",
+    ],
+    landmarks: ["Haji Ali", "Breach Candy", "Tardeo AC Market", "Mahalaxmi Racecourse", "Coastal Road"],
+  },
+  {
+    slug: "marine-lines",
+    name: "Marine Lines",
+    region: "South Bombay",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Marine Lines photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Marine Drive's Queen's Necklace, steps from new towers in Marine Lines and Gamdevi.",
+    body: [
+      "Marine Lines and neighbouring Gamdevi sit just behind Marine Drive, the city's most famous promenade, with new towers rising among South Bombay's art deco buildings.",
+      "Nariman Point, Fort and the Bombay Hospital are minutes away, and the Coastal Road links the area to Worli and Bandra.",
+    ],
+    landmarks: ["Marine Drive", "Girgaon Chowpatty", "Marine Lines Station", "Bombay Hospital", "Coastal Road"],
+  },
+  {
+    slug: "mahim",
+    name: "Mahim",
+    region: "Central Mumbai",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Mahim photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Mahim Bay views between Bandra and Dadar, with a new wave of sea-facing towers.",
+    body: [
+      "Mahim looks out over Mahim Bay towards Bandra, with new sea-facing towers by L&T Realty and Raymond joining its old residential lanes.",
+      "The Bandra Worli Sea Link, Shivaji Park and Dadar are minutes away, and both the Western and Central railway lines are close by.",
+    ],
+    landmarks: ["Mahim Bay", "Mahim Fort", "Shivaji Park", "Bandra Worli Sea Link", "Mahim Station"],
+  },
+  {
+    slug: "bandra-west",
+    name: "Bandra West",
+    region: "Western Suburbs",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Bandra West photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "The queen of the suburbs: sea-facing towers on Carter Road, Pali Hill and Bandra Bay.",
+    body: [
+      "Bandra West is Mumbai's most sought-after suburban address, from the bungalows of Pali Hill to the sea-facing towers of Carter Road, Bandstand and the new Bandra Bay (Bandra Reclamation).",
+      "The Bandra Worli Sea Link puts South Bombay minutes away, BKC is next door, and the Coastal Road extension connects it to Juhu and the western suburbs.",
+    ],
+    landmarks: ["Bandstand", "Carter Road", "Pali Hill", "Mount Mary", "Bandra Worli Sea Link"],
+  },
+  {
+    slug: "bandra-east",
+    name: "Bandra East",
+    region: "Western Suburbs",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Bandra East photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Homes next to BKC, Mumbai's business district.",
+    body: [
+      "Bandra East sits right beside Bandra Kurla Complex (BKC), Mumbai's main business district, with new towers by Raymond, Rustomjee and Adani in Kala Nagar and the BKC Annexe.",
+      "Bandra station, the Western Express Highway and the upcoming metro lines make it one of the best-connected neighbourhoods in the city.",
+    ],
+    landmarks: ["BKC", "Kala Nagar", "Bandra Station", "Western Express Highway", "Jio World Centre"],
+  },
+  {
+    slug: "juhu",
+    name: "Juhu",
+    region: "Western Suburbs",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Juhu photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Juhu Beach, film-star bungalows and a handful of rare new towers.",
+    body: [
+      "Juhu is one of Mumbai's most exclusive residential addresses, known for its beach, its film-industry bungalows and very few new developments.",
+      "The airport is minutes away, and the Coastal Road and Western Express Highway connect Juhu to Bandra, BKC and South Bombay.",
+    ],
+    landmarks: ["Juhu Beach", "JVPD Scheme", "Juhu Tara Road", "Mumbai Airport", "Prithvi Theatre"],
+  },
+  {
+    slug: "parel",
+    name: "Parel",
+    region: "Central Mumbai",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Parel photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Mill-land towers in the heart of the city, minutes from Lower Parel and the Eastern Freeway.",
+    body: [
+      "Parel has turned its old textile mill lands into some of central Mumbai's tallest residential towers, by developers such as L&T Realty, Lodha, Runwal, Kalpataru and Bhoomi.",
+      "It sits between Lower Parel's offices and the Eastern Freeway, with the Tata Memorial and KEM hospitals, Parel and Elphinstone stations and the Atal Setu approach close by.",
+    ],
+    landmarks: ["Tata Memorial Hospital", "KEM Hospital", "Parel Station", "Eastern Freeway", "Lalbaug"],
+  },
+  {
+    slug: "sewri",
+    name: "Sewri",
+    region: "Central Mumbai",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Sewri photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Harbour views and the Atal Setu at the doorstep, between Parel and the Eastern Freeway.",
+    body: [
+      "Sewri looks out over the harbour and the mudflats famous for their winter flamingos, with new towers by Lodha and Rustomjee joining established Peninsula and Dosti addresses.",
+      "The Atal Setu (Mumbai Trans Harbour Link) starts here, putting Navi Mumbai minutes away, and the Eastern Freeway connects Sewri to South Bombay.",
+    ],
+    landmarks: ["Atal Setu", "Sewri Flamingo Point", "Sewri Fort", "Eastern Freeway", "Parel"],
+  },
+  {
+    slug: "matunga",
+    name: "Matunga",
+    region: "Central Mumbai",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Matunga photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Five Gardens, old Bombay charm and a new generation of premium towers.",
+    body: [
+      "Matunga is one of Mumbai's most loved residential neighbourhoods, built around the Five Gardens, King's Circle and a famous food and temple culture.",
+      "New towers by Godrej and Rustomjee bring larger, modern homes to its tree-lined streets, with Dadar, Sion and BKC all close by and both Central and Western line stations on hand.",
+    ],
+    landmarks: ["Five Gardens", "King's Circle", "Matunga Station", "Ruia and Podar colleges", "Dadar"],
+  },
+  {
+    slug: "dadar",
+    name: "Dadar",
+    region: "Central Mumbai",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Dadar photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "The city's most central address, with new towers on its former mill lands.",
+    body: [
+      "Dadar is the geographic heart of Mumbai, with Shivaji Park, the Dadar flower market and two railway lines meeting at one of the city's busiest stations.",
+      "On the eastern side, Bombay Realty's Island City Center has brought large three to five bedroom residences to the former Bombay Dyeing mill land, minutes from the Eastern Freeway.",
+    ],
+    landmarks: ["Dadar Station", "Shivaji Park", "Hindmata", "Eastern Freeway", "Naigaon"],
+  },
+  {
+    slug: "byculla",
+    name: "Byculla",
+    region: "South Mumbai",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Byculla photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Heritage, the Rani Baug gardens and new high-rises at the edge of South Bombay.",
+    body: [
+      "Byculla mixes old Bombay heritage, from the Bhau Daji Lad Museum to the Rani Baug gardens, with tall new towers by Piramal Realty and Peninsula Land.",
+      "It sits at the northern edge of South Bombay, with Mahalaxmi, Parel and Fort a short drive away and the Eastern Freeway close by.",
+    ],
+    landmarks: ["Rani Baug (Jijamata Udyan)", "Bhau Daji Lad Museum", "Byculla Station", "Mahalaxmi", "Eastern Freeway"],
+  },
+  {
+    slug: "wadala",
+    name: "Wadala",
+    region: "Central Mumbai",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Wadala photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Central Mumbai's new skyline: large gated towers with the Eastern Freeway at the gate.",
+    body: [
+      "Wadala has grown into one of central Mumbai's most active residential markets, with large gated communities by Lodha, Godrej, Raymond, Dosti and Ajmera rising around the Eastern Freeway and Bhakti Park.",
+      "The Eastern Freeway puts South Bombay a short drive away, BKC and Sion are minutes away, and the monorail and upcoming metro lines connect Wadala to the rest of the city.",
+    ],
+    landmarks: ["Eastern Freeway", "Bhakti Park", "IMAX Wadala", "Wadala Monorail", "Antop Hill"],
+  },
+  {
     slug: "sion",
     name: "Sion",
     region: "Central Mumbai",
@@ -146,6 +361,19 @@ export const locations: Location[] = [
       "Recent premium launches have brought larger homes and resort-style amenities to the neighbourhood.",
     ],
     landmarks: ["Eastern Freeway", "Sion Fort", "BKC", "King's Circle"],
+  },
+  {
+    slug: "chembur",
+    name: "Chembur",
+    region: "Eastern Suburbs",
+    // PLACEHOLDER: aerial Mumbai night skyline until a Chembur photograph is added
+    image: "https://ik.imagekit.io/BlueprintXRealty/blueprintx/site/hero-south-bombay-aerial-night.jpg",
+    intro: "Leafy, established and quickly rising: golf-course views with the Eastern Freeway on the doorstep.",
+    body: [
+      "Chembur pairs an old, tree-lined residential character with some of the most anticipated new launches in the eastern suburbs. The Bombay Presidency Golf Club, Diamond Garden and Deonar Farm Road give it a calm, green core.",
+      "The Eastern Freeway puts South Bombay within easy reach, while the Santacruz-Chembur Link Road, Sion-Panvel Highway and the monorail connect it to BKC, the airport and Navi Mumbai.",
+    ],
+    landmarks: ["Bombay Presidency Golf Club", "Diamond Garden", "Eastern Freeway", "RK Studios", "Chembur Monorail"],
   },
 ];
 
@@ -510,6 +738,97 @@ export const connectivity: Record<string, { place: string; time: string }[]> = {
     { place: "BKC", time: "20 min" },
     { place: "Nariman Point", time: "25 min" },
     { place: "Mumbai Airport", time: "40 min" },
+  ],
+  chembur: [
+    { place: "Eastern Freeway", time: "5 min" },
+    { place: "BKC", time: "20 min" },
+    { place: "Navi Mumbai", time: "25 min" },
+    { place: "Mumbai Airport", time: "30 min" },
+    { place: "Nariman Point", time: "35 min" },
+  ],
+  "tardeo": [
+    { place: "Mahalaxmi", time: "5 min" },
+    { place: "Malabar Hill", time: "8 min" },
+    { place: "Coastal Road", time: "5 min" },
+    { place: "Worli", time: "15 min" },
+    { place: "Nariman Point", time: "15 min" },
+  ],
+  "marine-lines": [
+    { place: "Marine Drive", time: "2 min" },
+    { place: "Nariman Point", time: "8 min" },
+    { place: "Fort", time: "10 min" },
+    { place: "Coastal Road", time: "5 min" },
+    { place: "Worli", time: "20 min" },
+  ],
+  "mahim": [
+    { place: "Bandra Worli Sea Link", time: "5 min" },
+    { place: "Bandra", time: "8 min" },
+    { place: "Dadar", time: "8 min" },
+    { place: "BKC", time: "15 min" },
+    { place: "Nariman Point", time: "30 min" },
+  ],
+  "bandra-west": [
+    { place: "Bandra Worli Sea Link", time: "5 min" },
+    { place: "BKC", time: "10 min" },
+    { place: "Juhu", time: "20 min" },
+    { place: "Mumbai Airport", time: "25 min" },
+    { place: "Nariman Point", time: "30 min" },
+  ],
+  "bandra-east": [
+    { place: "BKC", time: "3 min" },
+    { place: "Bandra Station", time: "5 min" },
+    { place: "Western Express Highway", time: "5 min" },
+    { place: "Mumbai Airport", time: "20 min" },
+    { place: "Nariman Point", time: "35 min" },
+  ],
+  "juhu": [
+    { place: "Mumbai Airport", time: "15 min" },
+    { place: "Bandra", time: "20 min" },
+    { place: "BKC", time: "25 min" },
+    { place: "Andheri", time: "15 min" },
+    { place: "Nariman Point", time: "45 min" },
+  ],
+  parel: [
+    { place: "Lower Parel", time: "5 min" },
+    { place: "Eastern Freeway", time: "5 min" },
+    { place: "Worli", time: "12 min" },
+    { place: "BKC", time: "20 min" },
+    { place: "Nariman Point", time: "25 min" },
+  ],
+  sewri: [
+    { place: "Atal Setu", time: "2 min" },
+    { place: "Eastern Freeway", time: "3 min" },
+    { place: "Parel", time: "8 min" },
+    { place: "Nariman Point", time: "20 min" },
+    { place: "Navi Mumbai", time: "25 min" },
+  ],
+  matunga: [
+    { place: "Dadar", time: "5 min" },
+    { place: "Sion", time: "8 min" },
+    { place: "BKC", time: "15 min" },
+    { place: "Bandra Worli Sea Link", time: "15 min" },
+    { place: "Nariman Point", time: "30 min" },
+  ],
+  dadar: [
+    { place: "Dadar Station", time: "5 min" },
+    { place: "Eastern Freeway", time: "5 min" },
+    { place: "Worli", time: "15 min" },
+    { place: "BKC", time: "18 min" },
+    { place: "Nariman Point", time: "25 min" },
+  ],
+  byculla: [
+    { place: "Eastern Freeway", time: "5 min" },
+    { place: "Mahalaxmi", time: "8 min" },
+    { place: "Parel", time: "10 min" },
+    { place: "Fort", time: "15 min" },
+    { place: "Nariman Point", time: "20 min" },
+  ],
+  wadala: [
+    { place: "Eastern Freeway", time: "3 min" },
+    { place: "BKC", time: "15 min" },
+    { place: "Dadar", time: "12 min" },
+    { place: "Nariman Point", time: "25 min" },
+    { place: "Mumbai Airport", time: "30 min" },
   ],
   sion: [
     { place: "Eastern Freeway", time: "5 min" },
