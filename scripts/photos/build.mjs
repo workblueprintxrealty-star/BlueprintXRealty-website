@@ -10,7 +10,8 @@ const [name, ...batches] = process.argv.slice(2);
 const manifest = JSON.parse(fs.readFileSync("scripts/photos/manifest.json", "utf8"));
 const site = JSON.parse(fs.readFileSync("lib/site-photos.json", "utf8"));
 const rows = [];
-for (const b of batches) rows.push(...(await import(`../batches/${b}.mjs`)).default);
+// Resale listings get their own photos from the admin panel, so they are left out here.
+for (const b of batches) rows.push(...(await import(`../batches/${b}.mjs`)).default.filter((r) => r.kind !== "resale"));
 
 // Neutral interiors only (never a building, so nobody mistakes it for the actual tower). Rotated per project.
 const STOCK = [
