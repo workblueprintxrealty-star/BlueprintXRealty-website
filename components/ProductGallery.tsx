@@ -8,10 +8,12 @@ export default function ProductGallery({
   images,
   alt,
   ribbon,
+  meta = {},
 }: {
   images: string[];
   alt: string;
   ribbon?: string;
+  meta?: Record<string, { alt?: string; label?: string }>;
 }) {
   const photos = Array.from(new Set(images.filter(Boolean)));
   const [index, setIndex] = useState(0);
@@ -41,7 +43,7 @@ export default function ProductGallery({
           <div key={active} className="pdp-gallery__frame">
             <Image
               src={active}
-              alt={`${alt}, photo ${index + 1}`}
+              alt={meta[active]?.alt ?? `${alt}, photo ${index + 1}`}
               fill
               priority
               sizes="(max-width: 960px) 100vw, 52vw"
@@ -51,6 +53,7 @@ export default function ProductGallery({
         )}
 
         {ribbon && <span className="card__ribbon">{ribbon}</span>}
+        {active && meta[active]?.label && <span className="pdp-gallery__label">{meta[active].label}</span>}
 
         <div className="pdp-gallery__hud">
           {count > 1 && (
@@ -98,7 +101,7 @@ export default function ProductGallery({
               className={`pdp-gallery__thumb${i === index ? " is-active" : ""}`}
               onClick={() => setIndex(i)}
             >
-              <Image src={src} alt={`${alt} thumbnail ${i + 1}`} fill sizes="120px" />
+              <Image src={src} alt={meta[src]?.alt ?? `${alt} thumbnail ${i + 1}`} fill sizes="120px" />
               <span className="pdp-gallery__thumb-num">{pad(i)}</span>
             </button>
           ))}

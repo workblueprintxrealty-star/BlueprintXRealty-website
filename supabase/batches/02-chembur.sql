@@ -74,7 +74,7 @@ on conflict (slug) do update set
   amenities = excluded.amenities,
   units = excluded.units,
   facts = excluded.facts,
-  images = excluded.images,
+  images = case when jsonb_array_length(properties.images) > 0 then properties.images else excluded.images end,
   published = excluded.published,
   sort = excluded.sort,
   updated_at = now();

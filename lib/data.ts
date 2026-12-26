@@ -36,6 +36,8 @@ export type Project = {
   amenities: string[];
   image: string;
   gallery: string[];
+  /** Per-image alt text and label ("Artist's impression", "Representative image"), keyed by URL. */
+  imageMeta?: Record<string, ImageMeta>;
   featured?: boolean;
   /** Short ribbon on the card. Use on one or two projects only. */
   ribbon?: string;
@@ -44,6 +46,8 @@ export type Project = {
   /** [latitude, longitude] for the map view; sample projects use projectCoords. */
   coords?: [number, number];
 };
+
+export type ImageMeta = { alt?: string; label?: string };
 
 export type Developer = {
   slug: string;

@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: { title, description, type: "website", url: `/projects/${p.slug}`, images: [{ url: p.image, alt: `${p.name}, ${loc?.name}` }] },
+    openGraph: { title, description, type: "website", url: `/projects/${p.slug}`, images: [{ url: p.image, alt: p.imageMeta?.[p.image]?.alt ?? `${p.name}, ${loc?.name}` }] },
     twitter: { card: "summary_large_image", title, description, images: [p.image] },
   };
 }
@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
         <div className="container pdp__grid">
           <div className="pdp__media">
-            <ProductGallery images={[p.image, ...p.gallery]} alt={`${p.name}, ${loc.name}`} ribbon={p.ribbon} />
+            <ProductGallery images={[p.image, ...p.gallery]} alt={`${p.name}, ${loc.name}`} ribbon={p.ribbon} meta={p.imageMeta} />
           </div>
 
           <div className="pdp__info">

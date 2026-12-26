@@ -16,7 +16,7 @@ export default function ProjectCard({
   return (
     <div className="card-wrap">
       <Link href={`/projects/${project.slug}`} className="card">
-        <Image src={project.image} alt={`${project.name}, ${areaName}`} fill sizes={sizes} />
+        <Image src={project.image} alt={project.imageMeta?.[project.image]?.alt ?? `${project.name}, ${areaName}`} fill sizes={sizes} />
         {project.ribbon && <span className="card__ribbon">{project.ribbon}</span>}
         <div className="card__body">
           <h3 className="card__title">{project.name}</h3>

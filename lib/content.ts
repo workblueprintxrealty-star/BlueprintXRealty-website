@@ -21,7 +21,8 @@ import { publicClient } from "./supabase/public";
  */
 
 export type PropertyKind = "primary" | "resale" | "rental";
-export type PropertyImage = { url: string; fileId?: string };
+/** One photo. alt = descriptive text for search and screen readers; label = caption such as "Artist's impression". */
+export type PropertyImage = { url: string; fileId?: string; alt?: string; label?: string };
 
 export type PropertyRow = {
   id: string;
@@ -91,6 +92,9 @@ export function rowToProject(r: PropertyRow): Project {
     amenities: r.amenities ?? [],
     image: imgs[0] ?? FALLBACK_IMAGE,
     gallery: imgs.length > 1 ? imgs.slice(1) : imgs,
+    imageMeta: Object.fromEntries(
+      (r.images ?? []).filter((i) => i.url && (i.alt || i.label)).map((i) => [i.url, { alt: i.alt, label: i.label }])
+    ),
     featured: r.featured,
     units: r.units ?? [],
     facts: r.facts ?? [],
