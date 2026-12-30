@@ -27,11 +27,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const loc = getLocation(p.location);
   const dev = getDeveloper(p.developer);
   const bhk = p.configurations.replace(/ Residences?/i, "");
-  const title = `${p.name}, ${loc?.name ?? "Mumbai"}: ${/BHK$/.test(bhk) ? `${bhk} Flats` : bhk}, Price & Floor Plans`;
+  const area = loc?.name ?? "Mumbai";
+  // Keep the search title short enough for Google to show in full: project, area, homes, then
+  // the price / floor-plan intent. The brand suffix is dropped here (it is in og:site_name).
+  const homes = /BHK$/.test(bhk) ? `${bhk} Flats` : bhk;
+  const title =
+    [`${p.name}, ${area}: ${homes}, Price & Floor Plans`, `${p.name}, ${area}: ${bhk}, Price & Plans`, `${p.name}, ${area}: ${bhk}`].find(
+      (t) => t.length <= 65,
+    ) ?? `${p.name}, ${area}: Price & Floor Plans`;
   const rera = p.rera && !/x{3,}/i.test(p.rera) ? ` MahaRERA ${p.rera}.` : "";
-  const description = `${p.name} by ${dev?.name ?? "the developer"} in ${loc?.name ?? "Mumbai"}: ${bhk}, ${p.carpet} carpet, ${p.price}. ${/ready/i.test(p.possession) ? "Ready to move" : `Possession ${p.possession}`}.${rera} Floor plans, brochure and site visits with Blueprint X Realty.`;
+  const core = `${p.name} by ${dev?.name ?? "the developer"} in ${area}: ${bhk}, ${p.carpet} carpet, ${p.price}. ${/ready/i.test(p.possession) ? "Ready to move" : `Possession ${p.possession}`}.`;
+  // ~160 characters is what Google shows; add the extras only while they still fit.
+  const description = [core + rera + " Floor plans, brochure & site visits.", core + rera, core].find((d) => d.length <= 160) ?? core;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/projects/${p.slug}` },
     openGraph: { title, description, type: "website", url: `/projects/${p.slug}`, images: [{ url: p.image, alt: p.imageMeta?.[p.image]?.alt ?? `${p.name}, ${loc?.name}` }] },
@@ -55,6 +64,7 @@ export default async function ProjectPage({ params }: Props) {
         data={breadcrumbLd([
           { name: "Home", href: "/" },
           { name: "Projects", href: "/projects" },
+          { name: loc.name, href: `/locations/${loc.slug}` },
           { name: p.name, href: `/projects/${p.slug}` },
         ])}
       />
@@ -71,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
 
           <div className="pdp__info">
             <p className="qv__eyebrow">
-              {dev.name} · {p.status}
+              <Link href={`/developers/${dev.slug}`}>{dev.name}</Link> · <Link href={`/locations/${loc.slug}`}>{loc.name}</Link> · {p.status}
             </p>
             <h1 className="display display-m pdp__title">{p.name}</h1>
             <p className="qv__tagline">{p.tagline}</p>

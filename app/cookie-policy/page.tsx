@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
-  description: `How ${site.name} uses cookies and browser storage.`,
+  description: `How ${site.name} uses cookies and browser storage on this website, what each one does, and how you can control or clear them.`,
   alternates: { canonical: "/cookie-policy" },
 };
 

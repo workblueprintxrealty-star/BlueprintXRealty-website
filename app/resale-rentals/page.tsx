@@ -3,11 +3,11 @@ import AltRows from "@/components/AltRows";
 import ListingsExplorer from "@/components/ListingsExplorer";
 import PageHero from "@/components/PageHero";
 import { CtaBand } from "@/components/Sections";
-import { photo } from "@/lib/site";
+import { fitTitle, photo } from "@/lib/site";
 import { getCatalog } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Resale & Rental Apartments in Mumbai and Navi Mumbai",
+  title: fitTitle("Resale & Rental Flats in Mumbai and Navi Mumbai"),
   description:
     "Buy, rent or lease ready residences across Mumbai and Navi Mumbai with Blueprint X Realty. Verified listings, honest pricing advice and end-to-end support.",
   alternates: { canonical: "/resale-rentals" },

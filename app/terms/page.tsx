@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: `Terms that apply to your use of the ${site.name} website.`,
+  description: `Terms of use for the ${site.name} website: listing information, enquiries, RERA disclosures, intellectual property and governing law.`,
   alternates: { canonical: "/terms" },
 };
 

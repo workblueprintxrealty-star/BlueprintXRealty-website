@@ -18,7 +18,7 @@ export const site = {
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   tagline: "Primary residences in South Bombay",
   description:
-    "Blueprint X Realty is a South Bombay real estate advisory specialising in primary residences from India's leading developers, with resale and rental mandates across Mumbai and Navi Mumbai.",
+    "South Bombay real estate advisory for new luxury projects from Lodha, Godrej, Oberoi, Raheja and more, plus resale and rentals across Mumbai and Navi Mumbai.",
 
   /** Footer credit, bottom right. Leave url empty to show it as plain text. */
   credit: { label: "Developed by Synex AI", url: "https://www.synexai.in/" },
@@ -63,6 +63,15 @@ export const site = {
     { href: "/about", label: "About" },
   ],
 } as const;
+
+/**
+ * Page title that Google can show in full (~65 characters): keeps the "| Blueprint X Realty"
+ * suffix only when it still fits, otherwise uses the keyword part alone.
+ */
+export const fitTitle = (base: string) => {
+  const full = `${base} | Blueprint X Realty`;
+  return { absolute: full.length <= 65 ? full : base };
+};
 
 export const whatsappLink = (text = "Hello, I would like to know more about your projects.") =>
   `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;

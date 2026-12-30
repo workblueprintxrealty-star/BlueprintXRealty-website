@@ -10,7 +10,7 @@ import { getCatalog } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Developers We Represent in Mumbai",
   description:
-    "Blueprint X Realty works in association with India's leading real estate developers including Lodha, Godrej Properties, Oberoi Realty, K Raheja Corp, Piramal Realty and more.",
+    "New projects in Mumbai from leading developers: Lodha, Godrej Properties, Oberoi Realty, K Raheja Corp, Piramal Realty, Rustomjee and more.",
   alternates: { canonical: "/developers" },
 };
 

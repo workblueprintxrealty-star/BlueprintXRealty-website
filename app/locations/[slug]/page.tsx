@@ -1,3 +1,4 @@
+import { fitTitle } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = getLocation(slug);
   if (!l) return {};
   return {
-    title: `Luxury Apartments & New Projects in ${l.name}, Mumbai`,
+    title: fitTitle(`Luxury Flats & New Projects in ${l.name}, Mumbai`),
     description: `New luxury residential projects in ${l.name}, ${l.region}. ${l.intro}`,
     alternates: { canonical: `/locations/${l.slug}` },
     openGraph: { images: [{ url: l.image }] },

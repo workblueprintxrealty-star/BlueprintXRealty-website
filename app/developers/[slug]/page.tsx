@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import ProjectCard from "@/components/ProjectCard";
 import { CtaBand } from "@/components/Sections";
 import { developers, getDeveloper } from "@/lib/data";
-import { photo } from "@/lib/site";
+import { fitTitle, photo } from "@/lib/site";
 import { getCatalog } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = getDeveloper(slug);
   if (!d) return {};
   return {
-    title: `${d.name} Projects in Mumbai`,
+    title: fitTitle(`${d.name} Projects in Mumbai`),
     description: `New and ready ${d.name} residences in Mumbai. Prices, floor plans and site visits through Blueprint X Realty.`,
     alternates: { canonical: `/developers/${d.slug}` },
   };

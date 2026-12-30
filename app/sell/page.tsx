@@ -8,7 +8,7 @@ import { photo } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Sell Your Property in South Mumbai",
   description:
-    "Sell or lease your apartment in South Mumbai with Blueprint X Realty. Honest valuation, discreet marketing to qualified buyers, and end-to-end support through registration.",
+    "Sell or lease your South Mumbai apartment with Blueprint X Realty: honest valuation, discreet marketing to qualified buyers and support through registration.",
   alternates: { canonical: "/sell" },
 };
 
