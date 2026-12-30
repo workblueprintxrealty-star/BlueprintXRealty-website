@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import ConsentNote from "./ConsentNote";
+import Honeypot from "./Honeypot";
 import { submitLead, validateLead, type LeadErrors } from "@/lib/leads";
 
 type Props = {
@@ -56,8 +57,8 @@ export default function EnquiryForm({ project, dark, compact, submitLabel = "Req
         {errors.phone && <span className="field__error">{errors.phone}</span>}
       </div>
       <div className={`field${compact ? "" : " field--half"}`}>
-        <label htmlFor={uid + "email"}>Email (optional)</label>
-        <input id={uid + "email"} name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} />
+        <label htmlFor={uid + "email"}>Email</label>
+        <input id={uid + "email"} name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} />
         {errors.email && <span className="field__error">{errors.email}</span>}
       </div>
       {project ? (
@@ -84,6 +85,7 @@ export default function EnquiryForm({ project, dark, compact, submitLabel = "Req
           {state === "sending" ? "Sending…" : submitLabel}
         </button>
         <ConsentNote className="form__note" />
+        <Honeypot />
       </div>
     </form>
   );

@@ -26,11 +26,9 @@ export const organizationLd = () => ({
   email: site.contact.email,
   address: {
     "@type": "PostalAddress",
-    // omitted while the office address is still a placeholder
-    ...(!/to be confirmed/i.test(site.contact.address.line1) && { streetAddress: site.contact.address.line1 }),
+    // city only: there is no public office address
     addressLocality: site.contact.address.city,
     addressRegion: site.contact.address.region,
-    postalCode: site.contact.address.postalCode,
     addressCountry: site.contact.address.country,
   },
   areaServed: ["South Mumbai", "Worli", "Lower Parel", "Wadala", "Sion", "Chembur", "Mumbai", "Navi Mumbai"].map((name) => ({ "@type": "City", name })),

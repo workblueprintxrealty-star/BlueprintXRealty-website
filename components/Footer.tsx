@@ -38,7 +38,7 @@ export default function Footer() {
                 <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
               </li>
               <li style={{ color: "rgba(245,241,234,.8)" }}>
-                {site.contact.address.locality}, {site.contact.address.city}
+                {site.contact.address.display}
               </li>
               <li style={{ color: "rgba(245,241,234,.8)" }}>{site.contact.hours}</li>
               <li className="footer__social">

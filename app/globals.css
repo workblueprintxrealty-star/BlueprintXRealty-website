@@ -5719,3 +5719,12 @@ html:not(.is-revealing):not(.is-loaded) .hero__title-lg {
   letter-spacing: 0.06em;
   pointer-events: none;
 }
+
+/* bot trap on lead forms (components/Honeypot.tsx): off-screen, never shown */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

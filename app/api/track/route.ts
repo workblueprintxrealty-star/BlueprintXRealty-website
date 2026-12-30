@@ -10,6 +10,17 @@ export async function POST(request: Request) {
   const db = publicClient();
   if (!db) return new Response(null, { status: 204 });
 
+  // only accept beacons from our own pages, and only small ones
+  const origin = request.headers.get("origin");
+  if (origin) {
+    let host = "";
+    try {
+      host = new URL(origin).host;
+    } catch {}
+    if (host !== new URL(request.url).host) return new Response(null, { status: 403 });
+  }
+  if (Number(request.headers.get("content-length") ?? 0) > 4096) return new Response(null, { status: 413 });
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();

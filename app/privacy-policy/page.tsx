@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
       <p>When you fill in a form on the Website (an enquiry, brochure request, site visit request, quote request, shortlist, property listing, or the Blueprint Circle), we collect:</p>
       <ul>
         <li>your name and phone number;</li>
-        <li>your email address, if you choose to give it;</li>
+        <li>your email address, so we can confirm your request in writing;</li>
         <li>the property, project or neighbourhood you are interested in, and any message, preferred date or time, budget or property details you enter;</li>
         <li>the page from which you submitted the form.</li>
       </ul>

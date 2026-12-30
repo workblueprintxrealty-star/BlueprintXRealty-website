@@ -123,7 +123,7 @@ export default function VisitModal({
               </div>
               {pickError && <span className="field__error">{pickError}</span>}
             </div>
-            <LeadFields errors={errors} email={false} />
+            <LeadFields errors={errors} />
             <div className="form__foot">
               <button type="submit" className="btn btn--solid" disabled={state === "sending"}>
                 {state === "sending" ? "Sending…" : "Request visit"}

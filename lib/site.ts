@@ -31,14 +31,12 @@ export const site = {
     phoneHref: "+918291289758",
     whatsapp: "918291289758",
     email: "work.blueprintxrealty@gmail.com",
-    // PLACEHOLDER address.
+    // No public office address by choice: the site shows only the city.
     address: {
-      line1: "Office address to be confirmed",
-      locality: "Worli",
       city: "Mumbai",
       region: "Maharashtra",
-      postalCode: "400018",
       country: "IN",
+      display: "Mumbai, India",
     },
     hours: "Mon to Sat, 10am to 7pm",
   },

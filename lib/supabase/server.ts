@@ -32,8 +32,8 @@ export async function serverClient() {
 export type Admin = { id: string; email: string };
 
 /**
- * Data-access gate for every admin page and action: signed in AND listed in
- * public.admins. Redirects to the login page otherwise.
+ * Data-access gate for every admin page and action: signed in, listed in public.admins,
+ * AND this login session passed the emailed code (see app/admin/verify). Redirects otherwise.
  */
 export async function requireAdmin(): Promise<{ admin: Admin; db: Awaited<ReturnType<typeof serverClient>> }> {
   if (!supabaseConfigured) redirect("/admin/login?setup=1");
@@ -43,6 +43,10 @@ export async function requireAdmin(): Promise<{ admin: Admin; db: Awaited<Return
   } = await db.auth.getUser();
   if (!user) redirect("/admin/login");
   const { data: isAdmin } = await db.rpc("is_admin");
-  if (!isAdmin) redirect("/admin/login?denied=1");
+  if (!isAdmin) {
+    // on the list but this login hasn't passed the emailed code yet: second step
+    const { data: member } = await db.rpc("is_admin_member");
+    redirect(member ? "/admin/verify" : "/admin/login?denied=1");
+  }
   return { admin: { id: user.id, email: user.email ?? "" }, db };
 }

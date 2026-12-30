@@ -22,6 +22,7 @@ export function validateLead(data: Record<string, string>): LeadErrors {
   const errors: LeadErrors = {};
   if (!data.name?.trim()) errors.name = "Please tell us your name.";
   if (!/^[+\d][\d\s-]{7,}$/.test(data.phone?.trim() ?? "")) errors.phone = "Please enter a valid phone number.";
-  if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) errors.email = "Please check your email address.";
+  if (!data.email?.trim()) errors.email = "Please enter your email.";
+  else if (!/^\S+@\S+\.\S+$/.test(data.email.trim())) errors.email = "Please check your email address.";
   return errors;
 }

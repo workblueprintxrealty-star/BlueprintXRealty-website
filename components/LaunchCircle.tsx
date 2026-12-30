@@ -76,7 +76,7 @@ export default function LaunchCircle({
                 </div>
                 {areaError && <span className="field__error">{areaError}</span>}
               </div>
-              <LeadFields errors={errors} email={false} />
+              <LeadFields errors={errors} />
               <div className="form__foot">
                 <button type="submit" className="btn btn--solid" disabled={state === "sending"}>
                   {state === "sending" ? "Joining…" : "Join the Circle"}

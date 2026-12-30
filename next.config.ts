@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  poweredByHeader: false,
   partialPrefetching: true,
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
   async headers() {
@@ -14,6 +15,13 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+          // no framing by other sites, no plugins, forms and <base> only to ourselves, always HTTPS
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" +
+              (process.env.NODE_ENV === "production" ? "; upgrade-insecure-requests" : ""),
+          },
         ],
       },
     ];

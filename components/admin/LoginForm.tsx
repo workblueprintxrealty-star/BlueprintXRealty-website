@@ -27,8 +27,8 @@ export default function LoginForm() {
       setBusy(false);
       return;
     }
-    // signed in: make sure this account is on the admin list before going in
-    const { data: isAdmin, error: rpcError } = await supabase.rpc("is_admin");
+    // password correct: make sure this account is on the admin list, then ask for the emailed code
+    const { data: isAdmin, error: rpcError } = await supabase.rpc("is_admin_member");
     if (rpcError || !isAdmin) {
       await supabase.auth.signOut();
       setError(
@@ -40,7 +40,8 @@ export default function LoginForm() {
       return;
     }
     const next = params.get("next");
-    router.replace(next && next.startsWith("/admin") && !next.startsWith("/admin/login") ? next : "/admin/dashboard");
+    const target = next && next.startsWith("/admin") && !next.startsWith("/admin/login") ? next : "/admin/dashboard";
+    router.replace(`/admin/verify?next=${encodeURIComponent(target)}`);
     router.refresh();
   }
 

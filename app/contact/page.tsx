@@ -49,11 +49,11 @@ export default function ContactPage() {
                 <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
               </div>
               <div>
-                <span className="meta" style={{ color: "var(--accent-ink)" }}>Visit</span>
+                <span className="meta" style={{ color: "var(--accent-ink)" }}>Based in</span>
                 <address style={{ fontStyle: "normal" }} className="muted">
-                  {a.line1}
+                  {a.display}
                   <br />
-                  {a.locality}, {a.city} {a.postalCode}
+                  Meetings and site visits by appointment
                   <br />
                   {site.contact.hours}
                 </address>
