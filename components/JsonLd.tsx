@@ -26,7 +26,8 @@ export const organizationLd = () => ({
   email: site.contact.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.contact.address.line1,
+    // omitted while the office address is still a placeholder
+    ...(!/to be confirmed/i.test(site.contact.address.line1) && { streetAddress: site.contact.address.line1 }),
     addressLocality: site.contact.address.city,
     addressRegion: site.contact.address.region,
     postalCode: site.contact.address.postalCode,

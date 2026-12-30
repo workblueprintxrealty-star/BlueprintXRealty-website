@@ -108,8 +108,10 @@ export default async function ProjectPage({ params }: Props) {
 
             <p className="pdp__note">
               {/* shown only once a real number is entered in admin (placeholders contain XXX) */}
-              {p.rera && !/x{3,}/i.test(p.rera) && <>MahaRERA Reg. No. {p.rera} · </>}
-              Images are representative. Prices and areas are indicative and subject to change.
+              {p.rera && !/x{3,}/i.test(p.rera) ? <>MahaRERA Reg. No. {p.rera}. </> : <>MahaRERA registration details on request. </>}
+              Verify at{" "}
+              <a href="https://maharera.maharashtra.gov.in" target="_blank" rel="noopener noreferrer">maharera.maharashtra.gov.in</a>.
+              Images are artist&apos;s impressions or representative. Prices and areas are indicative and subject to change.
             </p>
           </div>
         </div>

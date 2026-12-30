@@ -1,4 +1,5 @@
 import media from "./media.json";
+import heroVideoUrls from "./hero-videos.json";
 import { photo } from "./site";
 
 /**
@@ -881,8 +882,10 @@ for (const l of listings) {
 
 export const developerLogos = media.developers as Record<string, string>;
 export const brochures = media.brochures as Record<string, string>;
-export const heroVideo = media.heroVideo as string | null;
-export const heroVideos = (media.heroVideos ?? []) as string[];
+// Hero films are served from ImageKit (lib/hero-videos.json), which compresses them for each device
+// and lets browsers cache them; files in public/video are only a fallback.
+export const heroVideos = (heroVideoUrls.length ? heroVideoUrls : (media.heroVideos ?? [])) as string[];
+export const heroVideo = (heroVideos[0] ?? null) as string | null;
 
 /* ------------------------------------ Helpers ------------------------------------ */
 

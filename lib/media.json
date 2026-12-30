@@ -3,11 +3,6 @@
   "listings": {},
   "developers": {},
   "brochures": {},
-  "heroVideo": "/video/hero-2.mp4",
-  "heroVideos": [
-    "/video/hero-2.mp4",
-    "/video/hero-3.mp4",
-    "/video/hero-4.mp4",
-    "/video/hero-5.mp4"
-  ]
+  "heroVideo": null,
+  "heroVideos": []
 }

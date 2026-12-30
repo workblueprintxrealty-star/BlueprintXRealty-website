@@ -53,10 +53,20 @@ export default function PrivacyPolicyPage() {
       </ul>
       <p>
         We process your data on the basis of the consent you give when you submit a form, and for legitimate uses permitted by law.
-        We do not sell your personal data.
+        We do not sell your personal data, and we do not use it for any purpose unrelated to the one you gave it for.
       </p>
 
-      <h2>4. Who we share it with</h2>
+      <h2>4. Your consent and calls</h2>
+      <p>
+        When you submit a form you consent to us, and where relevant the developer or owner of the property you asked about,
+        contacting you about your enquiry by call, WhatsApp, SMS or email, even if your number is registered on the National Do Not
+        Call (DND) registry. Giving consent is voluntary, but without your phone number we cannot respond to your enquiry. You can
+        withdraw consent as easily as you gave it: reply STOP on WhatsApp, tell us on a call, or email{" "}
+        <a href={`mailto:${c.email}`}>{c.email}</a>. We will stop contacting you and stop processing your data within a reasonable
+        time, unless the law requires us to keep it.
+      </p>
+
+      <h2>5. Who we share it with</h2>
       <p>We share your data only where needed to help you:</p>
       <ul>
         <li>
@@ -65,58 +75,59 @@ export default function PrivacyPolicyPage() {
         </li>
         <li>
           <strong>Service providers:</strong> we use trusted providers to run the Website, including Vercel (hosting), Supabase
-          (secure database) and ImageKit (images). They process data only on our instructions. Some of their servers may be located
-          outside India.
+          (secure database), ImageKit (images) and Resend (which emails our team when a new enquiry arrives). Maps on project pages
+          are shown by Google Maps. These providers process data only on our instructions. Some of their servers may be located
+          outside India; we transfer data only to countries not restricted by the Government of India.
         </li>
         <li>
           <strong>Authorities:</strong> where required by law, court order or a government authority.
         </li>
       </ul>
 
-      <h2>5. How long we keep it</h2>
+      <h2>6. How long we keep it</h2>
       <p>
         We keep enquiry data for as long as needed to assist you and for a reasonable period afterwards (generally up to 3 years from
         our last contact with you), unless the law requires us to keep it longer. Anonymous visit data is kept for up to 2 years. You
         can ask us to delete your data sooner (see below).
       </p>
 
-      <h2>6. How we protect it</h2>
+      <h2>7. How we protect it</h2>
       <p>
         Data is sent over encrypted connections (HTTPS) and stored in a database protected by access controls, so that only
         authorised members of our team can see it. No method of transmission or storage is completely secure, but we take reasonable
-        security measures and will notify you and the authorities of a breach where the law requires.
+        security measures and will notify you and the Data Protection Board of India of a personal data breach, as the law requires.
       </p>
 
-      <h2>7. Your rights</h2>
+      <h2>8. Your rights</h2>
       <p>You can, at any time:</p>
       <ul>
         <li>ask for a summary of the personal data we hold about you;</li>
         <li>ask us to correct, complete or update it;</li>
         <li>withdraw your consent and ask us to delete it, or ask us to stop contacting you;</li>
         <li>nominate another person to exercise these rights on your behalf;</li>
-        <li>raise a grievance with us, and, if you are not satisfied, with the Data Protection Board of India.</li>
+        <li>raise a grievance with us, and, if you are not satisfied with our response, complain to the Data Protection Board of India.</li>
       </ul>
       <p>
         To do any of this, write to <a href={`mailto:${c.email}`}>{c.email}</a>. We will respond within 30 days. Withdrawing consent
         does not affect anything we did with your data before you withdrew it.
       </p>
 
-      <h2>8. Grievance officer</h2>
+      <h2>9. Grievance officer</h2>
       <p>
-        For any concern about your personal data, contact our Grievance Officer at <a href={`mailto:${c.email}`}>{c.email}</a> or{" "}
-        <a href={`tel:${c.phoneHref}`}>{c.phoneDisplay}</a> ({c.hours}).
+        For any concern about your personal data or this policy, contact our Grievance Officer at <a href={`mailto:${c.email}`}>{c.email}</a> or{" "}
+        <a href={`tel:${c.phoneHref}`}>{c.phoneDisplay}</a> ({c.hours}). We acknowledge grievances within 48 hours and resolve them within 30 days.
       </p>
 
-      <h2>9. Children</h2>
-      <p>The Website is meant for adults. We do not knowingly collect personal data from anyone under 18.</p>
+      <h2>10. Children</h2>
+      <p>The Website is meant for adults. We do not knowingly collect personal data from anyone under 18. If you believe a child has given us their details, write to us and we will delete them.</p>
 
-      <h2>10. Links to other sites</h2>
+      <h2>11. Links to other sites</h2>
       <p>
         The Website links to WhatsApp, Instagram, Facebook, maps and developer websites. Those services have their own privacy
         policies, and we are not responsible for how they handle your data.
       </p>
 
-      <h2>11. Changes to this policy</h2>
+      <h2>12. Changes to this policy</h2>
       <p>We may update this policy from time to time. The latest version will always be on this page, with the date it was last updated.</p>
     </LegalPage>
   );

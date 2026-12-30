@@ -23,6 +23,20 @@ export default function DisclaimerPage() {
         Details are subject to change by the developer or owner without notice.
       </p>
 
+      <h2>Images</h2>
+      <p>
+        Project images are taken from the developers&apos; official websites and brochures and are artist&apos;s impressions unless
+        marked otherwise. Images marked &quot;Representative image&quot; are illustrative interiors and do not show the actual project.
+        All images remain the property of their respective owners.
+      </p>
+
+      <h2>Our role</h2>
+      <p>
+        {site.name} is a real estate agent, not a developer or owner. We do not build, own or sell the projects listed, and we do
+        not collect booking amounts on behalf of developers. Always make payments directly to the developer&apos;s or owner&apos;s
+        designated bank account, against a proper receipt.
+      </p>
+
       <h2>Not an offer</h2>
       <p>
         Nothing on this Website is an offer, invitation to offer, or a binding commitment of any kind. Any booking or purchase is

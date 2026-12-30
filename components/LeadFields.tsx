@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import ConsentNote from "./ConsentNote";
 import { useId } from "react";
 import type { LeadErrors } from "@/lib/leads";
 
@@ -26,9 +26,7 @@ export default function LeadFields({ errors, email = true }: { errors: LeadError
           {errors.email && <span className="field__error">{errors.email}</span>}
         </div>
       )}
-      <p className="field-consent">
-        By submitting, you agree to our <Link href="/privacy-policy">Privacy Policy</Link>.
-      </p>
+      <ConsentNote />
     </>
   );
 }

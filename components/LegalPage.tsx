@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-export const LEGAL_UPDATED = "10 December 2026";
+export const LEGAL_UPDATED = "30 December 2026";
 
 export const legalLinks = [
   { href: "/privacy-policy", label: "Privacy Policy" },
